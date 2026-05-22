@@ -1,0 +1,1270 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>QPayments — Business payments for UK SMEs</title>
+  <meta name="description" content="A payments platform purpose-built for UK SMEs. Faster Payments, scheduled payroll, batch supplier transfers, multi-user controls. Coming 2026.">
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+  <link rel="alternate icon" href="/favicon.svg">
+
+  <link rel="preconnect" href="https://api.fontshare.com" crossorigin>
+  <link href="https://api.fontshare.com/v2/css?f[]=switzer@400,500,600,700,800,900&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700;800&family=JetBrains+Mono:wght@600;700&display=swap" rel="stylesheet">
+
+  <style>
+    /* ── tokens ──────────────────────────────────────── */
+    :root {
+      --canvas:  #F5EDE2;
+      --ink:     #1A1410;
+      --ink-2:   #4A3F37;
+      --ink-3:   #8C7B70;
+      --ink-4:   #BCA99A;
+      --accent:  #B84A1F;
+      --card:    #EDE4D8;
+      --border:  rgba(26,20,16,0.09);
+      --display: 'Switzer', sans-serif;
+      --mono:    'JetBrains Mono', monospace;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html {
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+      scroll-behavior: smooth;
+    }
+
+    body {
+      background: var(--canvas);
+      color: var(--ink);
+      font-family: var(--display);
+      overflow-x: hidden;
+    }
+
+    /* grain */
+    body::after {
+      content: '';
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 9999;
+      opacity: 0.03;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='256' height='256'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='256' height='256' filter='url(%23n)'/%3E%3C/svg%3E");
+      background-size: 256px 256px;
+    }
+
+    /* ── animations ──────────────────────────────────── */
+    @keyframes slideUp {
+      from { opacity: 0; transform: translateY(28px); }
+      to   { opacity: 1; transform: translateY(0);    }
+    }
+    @keyframes fadeIn {
+      from { opacity: 0; }
+      to   { opacity: 1; }
+    }
+
+    .reveal {
+      opacity: 0;
+      animation: slideUp 1s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+
+    /* ── nav ─────────────────────────────────────────── */
+    nav {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      z-index: 200;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 28px 56px;
+      transition: background 0.3s, border-color 0.3s;
+      border-bottom: 1px solid transparent;
+    }
+
+    nav.scrolled {
+      background: rgba(245,237,226,0.88);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border-bottom-color: var(--border);
+    }
+
+    .brand {
+      font-family: var(--display);
+      font-weight: 700;
+      font-size: 17px;
+      letter-spacing: -0.022em;
+      color: var(--ink);
+      text-decoration: none;
+      display: flex;
+      align-items: center;
+    }
+
+    .brand-dot {
+      width: 6px; height: 6px;
+      border-radius: 50%;
+      background: var(--accent);
+      margin-left: 2px;
+      margin-bottom: 2px;
+      flex-shrink: 0;
+    }
+
+    .nav-right {
+      display: flex;
+      align-items: center;
+      gap: 40px;
+    }
+
+    .nav-link {
+      font-family: var(--mono);
+      font-size: 10.5px;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--ink-3);
+      text-decoration: none;
+      transition: color 0.2s;
+    }
+
+    .nav-link:hover { color: var(--ink); }
+
+    .nav-pill {
+      font-family: var(--mono);
+      font-size: 10.5px;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--canvas);
+      background: var(--ink);
+      text-decoration: none;
+      padding: 9px 18px;
+      transition: background 0.2s;
+    }
+
+    .nav-pill:hover { background: var(--accent); }
+
+    /* ── hero ────────────────────────────────────────── */
+    .hero {
+      position: relative;
+      z-index: 1;
+      min-height: 100vh;
+      display: grid;
+      grid-template-columns: 1.4fr 1fr;
+      align-items: center;
+      gap: 64px;
+      padding: 120px 56px 80px;
+      max-width: 1400px;
+      margin: 0 auto;
+    }
+
+    .hero-left {
+      display: flex;
+      flex-direction: column;
+      gap: 0;
+    }
+
+    /* ── phone mockups ───────────────────────────────── */
+    .hero-right {
+      position: relative;
+      height: 600px;
+      display: flex;
+      align-items: flex-end;
+      justify-content: center;
+    }
+
+    .phones-group {
+      position: relative;
+      width: 100%;
+      height: 100%;
+    }
+
+    /* ── vector phone mockups (built native size, scaled = crisp) ── */
+    .phones-group {
+      --qp-scale: 0.62;
+      --qf: 'Plus Jakarta Sans', -apple-system, system-ui, sans-serif;
+      --qm: 'JetBrains Mono', ui-monospace, Menlo, monospace;
+      --qc: #F5EDE2; --qcream: #FBF4EA; --qsurf: #fff;
+      --qink: #1A1410; --qink2: #5C4F42; --qink3: #8F7F6E; --qink4: #B8A895;
+      --qbd: #E2D6C4; --qbds: #C8B8A2;
+      --qac: #E66B3D; --qacs: #FAE4D2; --qok: #3E7D5A; --qoks: #DBEDE2;
+    }
+
+    .phone-mock {
+      position: absolute;
+      width: calc(380px * var(--qp-scale));
+      height: calc(820px * var(--qp-scale));
+      overflow: hidden;
+      filter: drop-shadow(0 38px 60px rgba(26,20,16,0.30));
+    }
+
+    .qp {
+      width: 380px; height: 820px;
+      transform: scale(var(--qp-scale));
+      transform-origin: top left;
+      border-radius: 48px;
+      position: relative;
+      overflow: hidden;
+      background: #F2F2F7;
+      font-family: var(--qf);
+    }
+
+    .qp-island {
+      position: absolute; top: 11px; left: 50%; transform: translateX(-50%);
+      width: 126px; height: 37px; border-radius: 24px; background: #000; z-index: 50;
+    }
+    .qp-status {
+      position: absolute; top: 0; left: 0; right: 0; z-index: 10;
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 17px 27px 0;
+    }
+    .qp-status .t { font: 590 17px/22px -apple-system, 'SF Pro', system-ui; color: #000; }
+    .qp-status .ic { display: flex; align-items: center; gap: 7px; }
+    .qp-home {
+      position: absolute; bottom: 0; left: 0; right: 0; z-index: 60; height: 34px;
+      display: flex; justify-content: center; align-items: flex-end;
+      padding-bottom: 8px; pointer-events: none;
+    }
+    .qp-home i { width: 139px; height: 5px; border-radius: 100px; background: rgba(0,0,0,0.25); display: block; }
+    .scr { width: 100%; min-height: 100%; height: 100%; background: var(--qc); overflow: hidden; }
+
+    .av { border-radius: 999px; display: grid; place-items: center; flex-shrink: 0; font-family: var(--qf); font-weight: 700; letter-spacing: -0.01em; }
+    .pill { display: inline-flex; align-items: center; gap: 5px; padding: 4px 9px; border-radius: 999px; font: 700 9.5px/1 var(--qf); letter-spacing: .08em; text-transform: uppercase; }
+    .pill.ac { background: var(--qacs); color: var(--qac); border: 1px solid rgba(230,107,61,0.25); }
+    .pill.ink { background: var(--qink); color: var(--qcream); border: 1px solid var(--qink); }
+
+    .phone-mock.p1 {
+      left: 4%;
+      bottom: 24px;
+      transform: rotate(-6deg);
+      z-index: 1;
+    }
+
+    .phone-mock.p3 {
+      right: 4%;
+      bottom: 0;
+      transform: rotate(6deg);
+      z-index: 2;
+    }
+
+    .hero-eyebrow {
+      font-family: var(--mono);
+      font-size: 10.5px;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--ink-3);
+      margin-bottom: 32px;
+    }
+
+    .hero-headline {
+      font-family: var(--display);
+      font-weight: 800;
+      font-size: clamp(38px, 4.4vw, 64px);
+      letter-spacing: -0.036em;
+      margin-bottom: 36px;
+      display: flex;
+      flex-direction: column;
+      gap: 0.1em;
+    }
+
+    .hero-headline .line-1,
+    .hero-headline .line-2 {
+      line-height: 1;
+      white-space: nowrap;
+    }
+
+    .hero-headline .line-1 { color: var(--ink); }
+    .hero-headline .line-2 { color: var(--accent); }
+
+    .hero-desc {
+      font-size: clamp(15px, 1.2vw, 17px);
+      font-weight: 400;
+      color: var(--ink-2);
+      line-height: 1.58;
+      letter-spacing: -0.006em;
+      max-width: 44ch;
+      margin-bottom: 32px;
+    }
+
+    .hero-form-col {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .form-label {
+      font-family: var(--mono);
+      font-size: 10px;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--ink-3);
+    }
+
+    .form-row { display: flex; }
+
+    .email-input {
+      flex: 1;
+      min-width: 0;
+      padding: 15px 20px;
+      background: transparent;
+      border: 1px solid var(--ink);
+      border-right: none;
+      font-family: var(--display);
+      font-size: 15px;
+      color: var(--ink);
+      outline: none;
+      transition: border-color 0.25s;
+      -webkit-appearance: none;
+      border-radius: 0;
+    }
+
+    .email-input::placeholder { color: var(--ink-4); }
+    .email-input:focus { border-color: var(--accent); }
+
+    .email-btn {
+      padding: 15px 28px;
+      background: var(--ink);
+      color: var(--canvas);
+      border: 1px solid var(--ink);
+      font-family: var(--mono);
+      font-size: 10.5px;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      cursor: pointer;
+      transition: background 0.2s, border-color 0.2s;
+      white-space: nowrap;
+      border-radius: 0;
+    }
+
+    .email-btn:hover { background: var(--accent); border-color: var(--accent); }
+
+    .form-success {
+      display: none;
+      font-family: var(--mono);
+      font-size: 10.5px;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--accent);
+      padding: 15px 0;
+    }
+
+    .form-consent {
+      font-size: 12px;
+      line-height: 1.5;
+      color: var(--ink-3);
+      max-width: 44ch;
+      margin-top: 4px;
+    }
+
+    .form-consent a {
+      color: var(--ink-2);
+      text-decoration: underline;
+      text-decoration-color: rgba(26,20,16,0.25);
+      text-underline-offset: 2px;
+    }
+
+    .form-consent a:hover { color: var(--accent); }
+
+    .cta-consent {
+      font-size: 12px;
+      line-height: 1.5;
+      color: rgba(245,237,226,0.5);
+      max-width: 44ch;
+      margin-top: 4px;
+    }
+
+    .cta-consent a {
+      color: rgba(245,237,226,0.7);
+      text-decoration: underline;
+      text-decoration-color: rgba(245,237,226,0.25);
+      text-underline-offset: 2px;
+    }
+
+    .cta-consent a:hover { color: var(--accent); }
+
+    /* ── privacy banner ──────────────────────────────── */
+    .privacy-banner {
+      position: fixed;
+      bottom: 24px;
+      left: 24px;
+      max-width: 460px;
+      background: var(--ink);
+      color: var(--canvas);
+      padding: 22px 24px;
+      display: none;
+      flex-direction: column;
+      gap: 16px;
+      z-index: 500;
+      box-shadow: 0 32px 64px -16px rgba(26,20,16,0.5);
+      transform: translateY(20px);
+      opacity: 0;
+      transition: transform 0.5s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.5s ease;
+    }
+
+    .privacy-banner.show {
+      display: flex;
+      transform: translateY(0);
+      opacity: 1;
+    }
+
+    .privacy-banner-label {
+      font-family: var(--mono);
+      font-size: 9.5px;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: rgba(245,237,226,0.5);
+    }
+
+    .privacy-banner-text {
+      font-size: 13.5px;
+      line-height: 1.6;
+      color: rgba(245,237,226,0.85);
+    }
+
+    .privacy-banner-text a {
+      color: var(--canvas);
+      text-decoration: underline;
+      text-decoration-color: rgba(245,237,226,0.4);
+      text-underline-offset: 2px;
+    }
+
+    .privacy-banner-text a:hover {
+      text-decoration-color: var(--accent);
+      color: var(--accent);
+    }
+
+    .privacy-banner-actions {
+      display: flex;
+      justify-content: flex-end;
+      gap: 10px;
+    }
+
+    .privacy-banner-btn {
+      font-family: var(--mono);
+      font-size: 10.5px;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--ink);
+      background: var(--canvas);
+      border: 1px solid var(--canvas);
+      padding: 10px 20px;
+      cursor: pointer;
+      transition: background 0.2s, color 0.2s, border-color 0.2s;
+    }
+
+    .privacy-banner-btn:hover {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: var(--canvas);
+    }
+
+    @media (max-width: 720px) {
+      .privacy-banner {
+        left: 16px;
+        right: 16px;
+        bottom: 16px;
+        max-width: none;
+        padding: 20px;
+      }
+    }
+
+    /* ── features ────────────────────────────────────── */
+    .features-section {
+      position: relative;
+      z-index: 1;
+      border-top: 1px solid var(--border);
+    }
+
+    .features-inner {
+      max-width: 1400px;
+      margin: 0 auto;
+      padding: 0 56px;
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+    }
+
+    .feature {
+      padding: 64px 56px 72px 0;
+      border-right: 1px solid var(--border);
+    }
+
+    .feature:last-child { border-right: none; padding-right: 0; }
+    .feature + .feature { padding-left: 56px; }
+
+    .feat-num {
+      font-family: var(--mono);
+      font-size: 10px;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--ink-4);
+      margin-bottom: 28px;
+    }
+
+    .feat-num span { color: var(--accent); margin-right: 6px; }
+
+    .feat-title {
+      font-family: var(--display);
+      font-weight: 700;
+      font-size: clamp(22px, 1.9vw, 28px);
+      letter-spacing: -0.022em;
+      line-height: 1.1;
+      color: var(--ink);
+      margin-bottom: 16px;
+    }
+
+    .feat-desc {
+      font-size: 14.5px;
+      color: var(--ink-2);
+      line-height: 1.62;
+      letter-spacing: -0.004em;
+    }
+
+    /* ── stats ───────────────────────────────────────── */
+    .stats-section {
+      position: relative;
+      z-index: 1;
+      border-top: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+      background: var(--card);
+    }
+
+    .stats-inner {
+      max-width: 1400px;
+      margin: 0 auto;
+      padding: 0 56px;
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+    }
+
+    .stat {
+      padding: 52px 56px 52px 0;
+      border-right: 1px solid var(--border);
+    }
+
+    .stat:last-child { border-right: none; padding-right: 0; }
+    .stat + .stat { padding-left: 56px; }
+
+    .stat-num {
+      font-family: var(--display);
+      font-weight: 800;
+      font-size: clamp(44px, 4.5vw, 64px);
+      letter-spacing: -0.038em;
+      color: var(--ink);
+      line-height: 1;
+      margin-bottom: 10px;
+    }
+
+    .stat-label {
+      font-family: var(--mono);
+      font-size: 10px;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--ink-3);
+      margin-bottom: 12px;
+    }
+
+    .stat-note {
+      font-size: 13.5px;
+      color: var(--ink-3);
+      line-height: 1.55;
+    }
+
+    /* ── pricing band ────────────────────────────────── */
+    .fee-section {
+      position: relative;
+      z-index: 1;
+      background: var(--ink);
+      overflow: hidden;
+    }
+
+    .fee-section::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 0; right: 0;
+      height: 2px;
+      background: var(--accent);
+      z-index: 2;
+    }
+
+    .fee-glow {
+      position: absolute;
+      right: -4%; top: -55%;
+      width: 560px; height: 560px; border-radius: 50%;
+      background: radial-gradient(circle, rgba(230,107,61,0.20) 0%, transparent 62%);
+      pointer-events: none; z-index: 0;
+    }
+
+    .fee-mark {
+      position: absolute;
+      right: 5%; top: 50%; transform: translateY(-50%);
+      opacity: 0.05; pointer-events: none; z-index: 0;
+    }
+
+    .fee-inner {
+      position: relative;
+      z-index: 1;
+      max-width: 1400px;
+      margin: 0 auto;
+      padding: 96px 56px;
+      display: grid;
+      grid-template-columns: auto auto;
+      justify-content: start;
+      gap: 0;
+      align-items: center;
+    }
+
+    .fee-left { display: flex; flex-direction: column; padding-right: 72px; }
+
+    .fee-eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 9px;
+      font-family: var(--mono);
+      font-size: 10.5px;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 26px;
+    }
+
+    .fee-eyebrow::before {
+      content: '';
+      width: 6px; height: 6px; border-radius: 50%;
+      background: var(--accent);
+      box-shadow: 0 0 10px rgba(230,107,61,0.7);
+    }
+
+    .fee-num {
+      display: flex;
+      align-items: baseline;
+      gap: 12px;
+      font-family: var(--display);
+      font-weight: 600;
+      font-size: clamp(60px, 6.4vw, 104px);
+      letter-spacing: -0.04em;
+      line-height: 0.82;
+      color: var(--canvas);
+    }
+
+    .fee-num .cur { color: var(--accent); }
+
+    .fee-per {
+      font-family: var(--mono);
+      font-weight: 400;
+      font-size: 14px;
+      letter-spacing: 0.04em;
+      color: rgba(245,237,226,0.5);
+    }
+
+    .fee-tag {
+      font-family: var(--mono);
+      font-size: 10px;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: rgba(245,237,226,0.55);
+      margin-top: 26px;
+    }
+
+    .fee-right {
+      border-left: 1px solid rgba(245,237,226,0.16);
+      padding-left: 72px;
+    }
+
+    .fee-note {
+      font-size: 17px;
+      color: rgba(245,237,226,0.66);
+      line-height: 1.62;
+      letter-spacing: -0.006em;
+      max-width: 34ch;
+    }
+
+    /* ── dark CTA ────────────────────────────────────── */
+    .cta-section {
+      position: relative;
+      z-index: 1;
+      background: var(--ink);
+      overflow: hidden;
+    }
+
+    .cta-inner {
+      position: relative;
+      max-width: 1400px;
+      margin: 0 auto;
+      padding: 100px 56px;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 80px;
+      align-items: center;
+    }
+
+    .cta-headline {
+      font-family: var(--display);
+      font-weight: 800;
+      font-size: clamp(40px, 4.8vw, 68px);
+      letter-spacing: -0.034em;
+      line-height: 0.97;
+      color: var(--canvas);
+    }
+
+    .cta-headline .accent { color: var(--accent); }
+
+    .cta-right {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .cta-copy {
+      font-size: 16px;
+      color: rgba(245,237,226,0.5);
+      line-height: 1.56;
+      letter-spacing: -0.008em;
+      max-width: 40ch;
+    }
+
+    .cta-label {
+      font-family: var(--mono);
+      font-size: 10px;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: rgba(245,237,226,0.3);
+      margin-top: 8px;
+    }
+
+    .cta-form-row { display: flex; }
+
+    .cta-input {
+      flex: 1;
+      padding: 16px 20px;
+      background: rgba(245,237,226,0.06);
+      border: 1px solid rgba(245,237,226,0.16);
+      border-right: none;
+      font-family: var(--display);
+      font-size: 15px;
+      color: var(--canvas);
+      outline: none;
+      transition: border-color 0.25s;
+      -webkit-appearance: none;
+      border-radius: 0;
+    }
+
+    .cta-input::placeholder { color: rgba(245,237,226,0.22); }
+    .cta-input:focus { border-color: var(--accent); }
+
+    .cta-btn {
+      padding: 16px 28px;
+      background: var(--accent);
+      color: var(--canvas);
+      border: 1px solid var(--accent);
+      font-family: var(--mono);
+      font-size: 10.5px;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      cursor: pointer;
+      transition: opacity 0.2s;
+      white-space: nowrap;
+      border-radius: 0;
+    }
+
+    .cta-btn:hover { opacity: 0.82; }
+
+    .cta-success {
+      display: none;
+      font-family: var(--mono);
+      font-size: 10.5px;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--accent);
+      padding: 16px 0;
+    }
+
+    /* ── footer ──────────────────────────────────────── */
+    footer {
+      position: relative;
+      z-index: 1;
+      border-top: 1px solid var(--border);
+    }
+
+    .footer-inner {
+      max-width: 1400px;
+      margin: 0 auto;
+      padding: 28px 56px 12px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .footer-brand {
+      font-family: var(--display);
+      font-weight: 700;
+      font-size: 15px;
+      letter-spacing: -0.02em;
+      color: var(--ink);
+      display: flex;
+      align-items: center;
+    }
+
+    .footer-dot {
+      width: 5px; height: 5px;
+      border-radius: 50%;
+      background: var(--accent);
+      margin-left: 2px;
+      flex-shrink: 0;
+    }
+
+    .footer-meta {
+      font-family: var(--mono);
+      font-size: 10px;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--ink-4);
+    }
+
+    .legal-note {
+      max-width: 1400px;
+      margin: 0 auto;
+      padding: 8px 56px 28px;
+      font-size: 11.5px;
+      line-height: 1.6;
+      color: var(--ink-3);
+      max-width: 1400px;
+    }
+
+    .legal-note p {
+      max-width: 92ch;
+    }
+
+    /* ── content sections ────────────────────────────── */
+    .section {
+      position: relative;
+      z-index: 1;
+      padding: 52px 56px 96px;
+    }
+
+    .section-inner {
+      max-width: 1400px;
+      margin: 0 auto;
+    }
+
+    .section-header {
+      max-width: 820px;
+      margin-bottom: 72px;
+    }
+
+    .section-eyebrow {
+      font-family: var(--mono);
+      font-size: 10.5px;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 20px;
+    }
+
+    .section-headline {
+      font-family: var(--display);
+      font-weight: 800;
+      font-size: clamp(34px, 3.6vw, 56px);
+      letter-spacing: -0.03em;
+      line-height: 1.04;
+      color: var(--ink);
+      margin-bottom: 24px;
+    }
+
+    .section-headline .accent { color: var(--accent); }
+
+    .section-body {
+      font-size: 17px;
+      color: var(--ink-2);
+      line-height: 1.62;
+      letter-spacing: -0.006em;
+      max-width: 64ch;
+    }
+
+    /* gap grid — 5 alternative solutions */
+    .alt-grid {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 20px;
+    }
+
+    .alt-card {
+      padding: 32px 26px;
+      background: var(--card);
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      border-top: 2px solid var(--accent);
+    }
+
+    .alt-label {
+      font-family: var(--display);
+      font-weight: 700;
+      font-size: 17px;
+      letter-spacing: -0.016em;
+      color: var(--ink);
+      line-height: 1.2;
+    }
+
+    .alt-desc {
+      font-size: 13.5px;
+      color: var(--ink-3);
+      line-height: 1.6;
+    }
+
+    /* platform grid — 4 product pillars */
+    .platform-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 24px;
+    }
+
+    .platform-card {
+      padding: 36px 30px 40px;
+      background: var(--card);
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .platform-num {
+      font-family: var(--mono);
+      font-size: 10.5px;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 8px;
+    }
+
+    .platform-title {
+      font-family: var(--display);
+      font-weight: 700;
+      font-size: 20px;
+      letter-spacing: -0.018em;
+      color: var(--ink);
+      line-height: 1.2;
+    }
+
+    .platform-desc {
+      font-size: 14.5px;
+      color: var(--ink-2);
+      line-height: 1.6;
+    }
+
+    @media (max-width: 900px) {
+      nav { padding: 18px 16px; }
+      .nav-link { display: none; }
+      .nav-pill { padding: 8px 14px; font-size: 9.5px; letter-spacing: 0.1em; }
+
+      .hero { grid-template-columns: 1fr; padding: 100px 24px 60px; gap: 48px; min-height: auto; }
+      .hero-headline { font-size: clamp(26px, 7.6vw, 46px); }
+      .hero-headline .line-1, .hero-headline .line-2 { white-space: normal; }
+      .hero-right { height: 400px; }
+      .phones-group { --qp-scale: 0.42; }
+      .phone-mock { filter: drop-shadow(0 24px 40px rgba(26,20,16,0.26)); }
+      .phone-mock.p1 { left: 50%; right: auto; bottom: 24px; transform: translateX(calc(-100% + 12px)) rotate(-5deg); }
+      .phone-mock.p3 { left: 50%; right: auto; bottom: 0; transform: translateX(-12px) rotate(5deg); }
+
+      .section { padding: 40px 24px 64px; }
+      .section-header { margin-bottom: 48px; }
+      .alt-grid { grid-template-columns: 1fr; gap: 12px; }
+      .platform-grid { grid-template-columns: 1fr; gap: 12px; }
+
+      .features-inner { grid-template-columns: 1fr; padding: 0 24px; }
+      .feature { border-right: none; border-bottom: 1px solid var(--border); padding: 48px 0; }
+      .feature:last-child { border-bottom: none; }
+      .feature + .feature { padding-left: 0; }
+
+      .stats-inner { grid-template-columns: 1fr; padding: 0 24px; }
+      .stat { border-right: none; border-bottom: 1px solid var(--border); padding: 44px 0; }
+      .stat:last-child { border-bottom: none; }
+      .stat + .stat { padding-left: 0; }
+
+      .fee-inner { grid-template-columns: 1fr; gap: 36px; padding: 64px 24px; }
+      .fee-left { padding-right: 0; }
+      .fee-eyebrow { margin-bottom: 24px; }
+      .fee-right { border-left: none; padding-left: 0; padding-top: 36px; border-top: 1px solid rgba(245,237,226,0.16); }
+      .fee-mark { display: none; }
+      .footer-inner { padding: 24px; flex-direction: column; gap: 12px; align-items: flex-start; }
+      .legal-note { padding: 0 24px 24px; }
+    }
+    @media (min-width: 901px) and (max-width: 1199px) {
+      .alt-grid { grid-template-columns: repeat(2, 1fr); }
+      .platform-grid { grid-template-columns: repeat(2, 1fr); }
+    }
+  </style>
+</head>
+<body>
+
+<nav id="nav">
+  <a href="/" class="brand">QPayments<span class="brand-dot"></span></a>
+  <div class="nav-right">
+    <a href="#waitlist" class="nav-pill">Get early access</a>
+  </div>
+</nav>
+
+<section class="hero" id="waitlist">
+  <div class="hero-left">
+    <div class="hero-eyebrow reveal" style="animation-delay:0.05s">
+      Coming 2026
+    </div>
+    <h1 class="hero-headline reveal" style="animation-delay:0.14s">
+      <span class="line-1">Business payments.</span>
+      <span class="line-2">Built for UK&nbsp;SMEs.</span>
+    </h1>
+    <p class="hero-desc reveal" style="animation-delay:0.3s">
+      A payments platform purpose-built for UK limited companies and LLPs. Faster Payments, scheduled payroll, batch supplier transfers and tax-ready exports.
+    </p>
+    <div class="hero-form-col reveal" style="animation-delay:0.38s">
+      <span class="form-label">Notify me at launch</span>
+      <div class="form-row" id="hero-form">
+        <input type="email" class="email-input" placeholder="your@email.co.uk" id="hero-email" autocomplete="email">
+        <button class="email-btn" onclick="submitForm('hero')">Notify me</button>
+      </div>
+      <div class="form-success" id="hero-success">You're on the list — we'll be in touch.</div>
+      <p class="form-consent">By submitting your email you agree to be contacted at launch. See our <a href="/privacy.html">privacy notice</a>.</p>
+    </div>
+  </div>
+
+  <div class="hero-right reveal" style="animation-delay:0.2s">
+    <div class="phones-group">
+      <div class="phone-mock p1" aria-label="QPayments scheduled-payroll screen"><div class="qp">
+        <div class="qp-island"></div>
+        <div class="qp-status"><span class="t">9:41</span><span class="ic">
+          <svg width="19" height="12" viewBox="0 0 19 12"><rect x="0" y="7.5" width="3.2" height="4.5" rx=".7"/><rect x="4.8" y="5" width="3.2" height="7" rx=".7"/><rect x="9.6" y="2.5" width="3.2" height="9.5" rx=".7"/><rect x="14.4" y="0" width="3.2" height="12" rx=".7"/></svg>
+          <svg width="17" height="12" viewBox="0 0 17 12"><path d="M8.5 3.2C10.8 3.2 12.9 4.1 14.4 5.6L15.5 4.5C13.7 2.7 11.2 1.5 8.5 1.5C5.8 1.5 3.3 2.7 1.5 4.5L2.6 5.6C4.1 4.1 6.2 3.2 8.5 3.2Z"/><path d="M8.5 6.8C9.9 6.8 11.1 7.3 12 8.2L13.1 7.1C11.8 5.9 10.2 5.1 8.5 5.1C6.8 5.1 5.2 5.9 3.9 7.1L5 8.2C5.9 7.3 7.1 6.8 8.5 6.8Z"/><circle cx="8.5" cy="10.5" r="1.5"/></svg>
+          <svg width="27" height="13" viewBox="0 0 27 13"><rect x=".5" y=".5" width="23" height="12" rx="3.5" stroke="#000" stroke-opacity=".35" fill="none"/><rect x="2" y="2" width="20" height="9" rx="2"/><path d="M25 4.5V8.5C25.8 8.2 26.5 7.2 26.5 6.5C26.5 5.8 25.8 4.8 25 4.5Z" fill-opacity=".4"/></svg>
+        </span></div>
+        <div class="scr" style="padding-top:56px;padding-bottom:110px;position:relative;">
+          <div style="display:flex;align-items:center;padding:6px 16px 16px;">
+            <button style="width:36px;height:36px;border-radius:999px;background:var(--qcream);border:1px solid var(--qbd);display:grid;place-items:center;"><svg width="12" height="20" viewBox="0 0 12 20"><path d="M10 2L2 10l8 8" stroke="#1A1410" stroke-width="2.4" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+            <span style="flex:1;text-align:center;font:700 13px/1 var(--qf);color:var(--qink3);letter-spacing:.12em;text-transform:uppercase;">Payroll</span>
+            <button style="width:36px;height:36px;border-radius:999px;background:var(--qcream);border:1px solid var(--qbd);display:grid;place-items:center;"><svg width="14" height="14" viewBox="0 0 18 18" fill="none" stroke="#5C4F42" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="8" cy="8" r="5"/><path d="M12 12l4 4"/></svg></button>
+          </div>
+          <div style="padding:4px 22px 20px;">
+            <div style="display:inline-flex;align-items:center;gap:8px;margin-bottom:12px;"><span class="pill ac">Scheduled</span><span style="font:600 11px/1 var(--qf);color:var(--qink3);letter-spacing:.02em;">Runs in 4 days</span></div>
+            <h1 style="font:800 30px/1.08 var(--qf);letter-spacing:-.034em;color:var(--qink);">May payroll</h1>
+            <div style="font:500 12.5px/1.45 var(--qf);color:var(--qink2);margin-top:6px;">8 employees · Friday 31 May · 14:00</div>
+          </div>
+          <div style="margin:0 16px 20px;border-radius:22px;background:linear-gradient(160deg,#fff 0%,#FBF4EA 70%,#F5EBD9 100%);border:1px solid var(--qbd);padding:20px 22px 18px;position:relative;overflow:hidden;box-shadow:0 8px 20px -10px rgba(26,20,16,.08);">
+            <div style="position:absolute;right:-40px;top:-40px;width:140px;height:140px;border-radius:50%;background:radial-gradient(circle,rgba(230,107,61,.18) 0%,transparent 65%);"></div>
+            <div style="display:flex;align-items:center;gap:6px;position:relative;"><span style="width:5px;height:5px;border-radius:999px;background:var(--qac);"></span><span style="font:700 10.5px/1 var(--qf);color:var(--qink3);letter-spacing:.18em;text-transform:uppercase;">Total run</span></div>
+            <div style="margin-top:10px;display:flex;align-items:baseline;position:relative;"><span style="font:600 20px/1 var(--qf);color:var(--qink2);margin-right:2px;">£</span><span style="font:800 38px/1 var(--qf);letter-spacing:-.038em;color:var(--qink);font-variant-numeric:tabular-nums;">32,140</span><span style="font:700 20px/1 var(--qf);color:var(--qink3);margin-left:1px;">.30</span></div>
+            <div style="position:relative;margin-top:18px;">
+              <div style="display:flex;height:10px;border-radius:999px;overflow:hidden;gap:3px;background:rgba(26,20,16,.04);padding:1px;"><div style="flex:78;background:var(--qink);border-radius:999px;"></div><div style="flex:14;background:var(--qac);border-radius:999px;"></div><div style="flex:8;background:var(--qink3);border-radius:999px;"></div></div>
+              <div style="display:flex;justify-content:space-between;margin-top:14px;">
+                <div><div style="display:flex;align-items:center;gap:5px;"><span style="width:7px;height:7px;border-radius:999px;background:var(--qink);"></span><span style="font:600 10px/1 var(--qf);color:var(--qink3);letter-spacing:.1em;text-transform:uppercase;">Net pay</span></div><div style="font:700 14px/1.2 var(--qf);color:var(--qink);margin-top:6px;letter-spacing:-.005em;font-variant-numeric:tabular-nums;">£25,069</div></div>
+                <div><div style="display:flex;align-items:center;gap:5px;"><span style="width:7px;height:7px;border-radius:999px;background:var(--qac);"></span><span style="font:600 10px/1 var(--qf);color:var(--qink3);letter-spacing:.1em;text-transform:uppercase;">HMRC</span></div><div style="font:700 14px/1.2 var(--qf);color:var(--qink);margin-top:6px;letter-spacing:-.005em;font-variant-numeric:tabular-nums;">£4,500</div></div>
+                <div><div style="display:flex;align-items:center;gap:5px;"><span style="width:7px;height:7px;border-radius:999px;background:var(--qink3);"></span><span style="font:600 10px/1 var(--qf);color:var(--qink3);letter-spacing:.1em;text-transform:uppercase;">NEST</span></div><div style="font:700 14px/1.2 var(--qf);color:var(--qink);margin-top:6px;letter-spacing:-.005em;font-variant-numeric:tabular-nums;">£2,571</div></div>
+              </div>
+            </div>
+          </div>
+          <div style="padding:0 22px 10px;"><span style="font:700 13px/1 var(--qf);color:var(--qink);">Pay cycle</span></div>
+          <div style="margin:0 22px 22px;"><div style="display:flex;align-items:center;justify-content:space-between;">
+            <div style="display:flex;flex-direction:column;align-items:center;gap:6px;"><span style="width:14px;height:14px;border-radius:999px;background:var(--qink);display:grid;place-items:center;"><svg width="8" height="8" viewBox="0 0 14 14" fill="none" stroke="#FBF4EA" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7l3 3 5-6"/></svg></span><span style="font:600 10px/1 var(--qf);color:var(--qink3);letter-spacing:.04em;">Mar</span></div>
+            <div style="flex:1;height:1.5px;background:var(--qink);margin:0 4px 16px;"></div>
+            <div style="display:flex;flex-direction:column;align-items:center;gap:6px;"><span style="width:14px;height:14px;border-radius:999px;background:var(--qink);display:grid;place-items:center;"><svg width="8" height="8" viewBox="0 0 14 14" fill="none" stroke="#FBF4EA" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7l3 3 5-6"/></svg></span><span style="font:600 10px/1 var(--qf);color:var(--qink3);letter-spacing:.04em;">Apr</span></div>
+            <div style="flex:1;height:1.5px;background:var(--qbds);opacity:.6;margin:0 4px 16px;"></div>
+            <div style="display:flex;flex-direction:column;align-items:center;gap:6px;"><span style="width:22px;height:22px;border-radius:999px;background:var(--qac);border:1.5px solid var(--qac);display:grid;place-items:center;"><span style="width:6px;height:6px;border-radius:999px;background:var(--qcream);"></span></span><span style="font:600 10px/1 var(--qf);color:var(--qink);letter-spacing:.04em;">May</span></div>
+            <div style="flex:1;height:1.5px;background:var(--qbds);opacity:.6;margin:0 4px 16px;"></div>
+            <div style="display:flex;flex-direction:column;align-items:center;gap:6px;"><span style="width:14px;height:14px;border-radius:999px;background:var(--qcream);border:1.5px solid var(--qbds);"></span><span style="font:600 10px/1 var(--qf);color:var(--qink3);letter-spacing:.04em;">Jun</span></div>
+            <div style="flex:1;height:1.5px;background:var(--qbds);opacity:.6;margin:0 4px 16px;"></div>
+            <div style="display:flex;flex-direction:column;align-items:center;gap:6px;"><span style="width:14px;height:14px;border-radius:999px;background:var(--qcream);border:1.5px solid var(--qbds);"></span><span style="font:600 10px/1 var(--qf);color:var(--qink3);letter-spacing:.04em;">Jul</span></div>
+          </div></div>
+          <div style="padding:0 22px 10px;display:flex;align-items:center;justify-content:space-between;"><span style="font:700 14px/1 var(--qf);color:var(--qink);letter-spacing:-.01em;">Employees · 8</span><span style="font:600 12px/1 var(--qf);color:var(--qac);">+ Add</span></div>
+          <div style="margin:0 16px;background:var(--qsurf);border:1px solid var(--qbd);border-radius:16px;overflow:hidden;">
+            <div style="display:flex;align-items:center;gap:12px;padding:12px 14px;"><span class="av" style="width:34px;height:34px;background:#F0D8C7;color:#8C4E2F;font-size:12px;">JL</span><div style="flex:1;min-width:0;"><div style="font:700 13px/1.2 var(--qf);color:var(--qink);letter-spacing:-.005em;">Jamie Lo</div><div style="font:500 11.5px/1.3 var(--qf);color:var(--qink3);margin-top:3px;">Senior Product Designer</div></div><div style="font:700 13.5px/1.2 var(--qm);color:var(--qink);letter-spacing:-.005em;">£4,560.30</div></div>
+            <div style="display:flex;align-items:center;gap:12px;padding:12px 14px;border-top:1px solid var(--qbd);"><span class="av" style="width:34px;height:34px;background:#D9E2D2;color:#3E5C3D;font-size:12px;">PS</span><div style="flex:1;min-width:0;"><div style="font:700 13px/1.2 var(--qf);color:var(--qink);letter-spacing:-.005em;">Priya Shah</div><div style="font:500 11.5px/1.3 var(--qf);color:var(--qink3);margin-top:3px;">Engineering Lead</div></div><div style="font:700 13.5px/1.2 var(--qm);color:var(--qink);letter-spacing:-.005em;">£5,820.10</div></div>
+            <div style="display:flex;align-items:center;gap:12px;padding:12px 14px;border-top:1px solid var(--qbd);"><span class="av" style="width:34px;height:34px;background:#EFE0CB;color:#5C4F42;font-size:12px;">TB</span><div style="flex:1;min-width:0;"><div style="font:700 13px/1.2 var(--qf);color:var(--qink);letter-spacing:-.005em;">Theo Brennan</div><div style="font:500 11.5px/1.3 var(--qf);color:var(--qink3);margin-top:3px;">Account Manager</div></div><div style="font:700 13.5px/1.2 var(--qm);color:var(--qink);letter-spacing:-.005em;">£3,140.05</div></div>
+            <div style="padding:10px 14px;border-top:1px solid var(--qbd);font:600 12px/1.3 var(--qf);color:var(--qink3);text-align:center;">+ 5 more</div>
+          </div>
+          <div style="position:absolute;left:0;right:0;bottom:0;padding:14px 16px 30px;background:linear-gradient(to top,#F5EDE2 60%,rgba(245,237,226,0));">
+            <div style="display:flex;align-items:center;gap:10px;">
+              <button style="height:52px;padding:0 18px;border-radius:14px;background:var(--qcream);border:1.5px solid var(--qbd);font:700 13.5px/1 var(--qf);color:var(--qink);">Edit</button>
+              <button style="flex:1;height:52px;border-radius:14px;background:var(--qink);color:var(--qcream);display:flex;align-items:center;justify-content:center;gap:8px;font:700 14.5px/1 var(--qf);letter-spacing:-.005em;border:none;">Approve &amp; schedule <svg width="13" height="13" viewBox="0 0 16 16" fill="none" stroke="#FBF4EA" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8h10M9 4l4 4-4 4"/></svg></button>
+            </div>
+          </div>
+        </div>
+        <div class="qp-home"><i></i></div>
+      </div></div>
+      <div class="phone-mock p3" aria-label="QPayments home screen — business account balance and recent activity"><div class="qp">
+        <div class="qp-island"></div>
+        <div class="qp-status"><span class="t">9:41</span><span class="ic">
+          <svg width="19" height="12" viewBox="0 0 19 12"><rect x="0" y="7.5" width="3.2" height="4.5" rx=".7"/><rect x="4.8" y="5" width="3.2" height="7" rx=".7"/><rect x="9.6" y="2.5" width="3.2" height="9.5" rx=".7"/><rect x="14.4" y="0" width="3.2" height="12" rx=".7"/></svg>
+          <svg width="17" height="12" viewBox="0 0 17 12"><path d="M8.5 3.2C10.8 3.2 12.9 4.1 14.4 5.6L15.5 4.5C13.7 2.7 11.2 1.5 8.5 1.5C5.8 1.5 3.3 2.7 1.5 4.5L2.6 5.6C4.1 4.1 6.2 3.2 8.5 3.2Z"/><path d="M8.5 6.8C9.9 6.8 11.1 7.3 12 8.2L13.1 7.1C11.8 5.9 10.2 5.1 8.5 5.1C6.8 5.1 5.2 5.9 3.9 7.1L5 8.2C5.9 7.3 7.1 6.8 8.5 6.8Z"/><circle cx="8.5" cy="10.5" r="1.5"/></svg>
+          <svg width="27" height="13" viewBox="0 0 27 13"><rect x=".5" y=".5" width="23" height="12" rx="3.5" stroke="#000" stroke-opacity=".35" fill="none"/><rect x="2" y="2" width="20" height="9" rx="2"/><path d="M25 4.5V8.5C25.8 8.2 26.5 7.2 26.5 6.5C26.5 5.8 25.8 4.8 25 4.5Z" fill-opacity=".4"/></svg>
+        </span></div>
+        <div class="scr" style="padding-top:56px;padding-bottom:100px;position:relative;">
+          <div style="display:flex;align-items:center;padding:8px 22px 18px;">
+            <span class="av" style="width:36px;height:36px;background:#F0D8C7;color:#8C4E2F;font-size:13px;">JO</span>
+            <div style="margin-left:12px;flex:1;"><div style="font:500 11px/1 var(--qf);color:var(--qink3);letter-spacing:.04em;">Good morning</div><div style="font:700 15px/1.2 var(--qf);color:var(--qink);letter-spacing:-.012em;margin-top:4px;">John · Orca Design Limited</div></div>
+            <button style="width:38px;height:38px;border-radius:999px;background:var(--qcream);border:1px solid var(--qbd);position:relative;display:grid;place-items:center;"><svg width="16" height="16" viewBox="0 0 18 18" fill="none" stroke="#1A1410" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 13h12l-2-3V7a4 4 0 00-8 0v3l-2 3zM7 16a2 2 0 004 0"/></svg><span style="position:absolute;top:8px;right:9px;width:8px;height:8px;border-radius:999px;background:var(--qac);border:1.5px solid var(--qcream);"></span></button>
+          </div>
+          <div style="margin:0 16px 18px;border-radius:26px;background:linear-gradient(155deg,#2A201A 0%,#1A1410 50%,#100B07 100%);color:var(--qcream);padding:24px 24px 20px;position:relative;overflow:hidden;box-shadow:0 20px 36px -18px rgba(26,20,16,.45),0 1px 0 rgba(251,244,234,.04) inset;">
+            <div style="position:absolute;right:-60px;top:-60px;width:280px;height:280px;border-radius:50%;background:radial-gradient(circle,rgba(230,107,61,.32) 0%,transparent 65%);"></div>
+            <div style="position:absolute;right:-30px;top:-22px;opacity:.06;"><svg width="200" height="200" viewBox="0 0 32 32" fill="none"><circle cx="16" cy="16" r="11" stroke="#FBF4EA" stroke-width="2.2"/><path d="M22 22l5 5" stroke="#FBF4EA" stroke-width="2.6" stroke-linecap="round"/></svg></div>
+            <div style="display:flex;align-items:center;gap:8px;position:relative;"><span style="display:inline-flex;align-items:center;gap:6px;font:600 10.5px/1 var(--qf);color:rgba(251,244,234,.7);letter-spacing:.18em;text-transform:uppercase;"><span style="width:6px;height:6px;border-radius:999px;background:var(--qac);box-shadow:0 0 8px rgba(230,107,61,.6);"></span>Business account</span><span style="flex:1;"></span><span style="font:600 10.5px/1 var(--qm);color:var(--qcream);opacity:.5;letter-spacing:.08em;">•••• 4421</span></div>
+            <div style="margin-top:18px;display:flex;align-items:baseline;position:relative;"><span style="font:600 22px/1 var(--qf);color:rgba(251,244,234,.7);margin-right:2px;">£</span><span style="font:800 42px/1 var(--qf);letter-spacing:-.04em;color:var(--qcream);font-variant-numeric:tabular-nums;">74,820</span><span style="font:700 22px/1 var(--qf);color:rgba(251,244,234,.5);margin-left:1px;">.16</span></div>
+            <div style="margin-top:16px;position:relative;"><svg width="310" height="44" style="display:block;"><path d="M0.0,42.0 L15.5,39.8 L31.0,40.9 L46.5,37.6 L62.0,38.7 L77.5,35.3 L93.0,33.1 L108.5,34.2 L124.0,30.9 L139.5,32.0 L155.0,26.4 L170.5,23.1 L186.0,25.3 L201.5,19.8 L217.0,15.3 L232.5,16.4 L248.0,12.0 L263.5,8.7 L279.0,5.3 L294.5,7.6 L310.0,2.0 L310,44 L0,44 Z" fill="rgba(230,107,61,.22)"/><path d="M0.0,42.0 L15.5,39.8 L31.0,40.9 L46.5,37.6 L62.0,38.7 L77.5,35.3 L93.0,33.1 L108.5,34.2 L124.0,30.9 L139.5,32.0 L155.0,26.4 L170.5,23.1 L186.0,25.3 L201.5,19.8 L217.0,15.3 L232.5,16.4 L248.0,12.0 L263.5,8.7 L279.0,5.3 L294.5,7.6 L310.0,2.0" stroke="#E66B3D" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/><circle cx="310" cy="2" r="3" fill="#E66B3D"/></svg></div>
+            <div style="display:flex;align-items:center;justify-content:space-between;margin-top:12px;position:relative;"><span style="display:inline-flex;align-items:center;gap:6px;"><span style="display:inline-flex;align-items:center;gap:4px;padding:5px 8px;border-radius:999px;background:rgba(160,215,182,.18);color:#B6E0C5;font:700 11px/1 var(--qf);"><svg width="10" height="10" viewBox="0 0 12 12" fill="none" stroke="#B6E0C5" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9l6-6M3 3h6v6"/></svg>12.4%</span><span style="font:600 11.5px/1 var(--qf);color:rgba(251,244,234,.55);">vs. last 30 days</span></span><span style="font:500 11px/1 var(--qf);color:rgba(251,244,234,.5);">Inflow £24,310</span></div>
+          </div>
+          <div style="margin:0 16px 22px;display:grid;grid-template-columns:repeat(4,1fr);gap:8px;">
+            <div style="display:flex;flex-direction:column;align-items:center;gap:7px;padding:12px 4px;"><span style="width:44px;height:44px;border-radius:14px;background:var(--qcream);border:1px solid var(--qbd);display:grid;place-items:center;"><svg width="19" height="19" viewBox="0 0 18 18" fill="none" stroke="#1A1410" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M16 2L8 10M16 2l-6 14-2-6-6-2 14-6z"/></svg></span><span style="font:600 11px/1 var(--qf);color:var(--qink2);">Pay</span></div>
+            <div style="display:flex;flex-direction:column;align-items:center;gap:7px;padding:12px 4px;"><span style="width:44px;height:44px;border-radius:14px;background:var(--qcream);border:1px solid var(--qbd);display:grid;place-items:center;"><svg width="19" height="19" viewBox="0 0 18 18" fill="none" stroke="#1A1410" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="6" cy="6" r="3"/><circle cx="13" cy="7" r="2.4"/><path d="M1 16c0-3 2.4-5 5-5s5 2 5 5M11 16c0-2 1.6-4 4-4s2 1 2 2"/></svg></span><span style="font:600 11px/1 var(--qf);color:var(--qink2);">Payroll</span></div>
+            <div style="display:flex;flex-direction:column;align-items:center;gap:7px;padding:12px 4px;"><span style="width:44px;height:44px;border-radius:14px;background:var(--qcream);border:1px solid var(--qbd);display:grid;place-items:center;"><svg width="19" height="19" viewBox="0 0 18 18" fill="none" stroke="#1A1410" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M9 1L1 5l8 4 8-4-8-4z"/><path d="M1 9l8 4 8-4M1 13l8 4 8-4"/></svg></span><span style="font:600 11px/1 var(--qf);color:var(--qink2);">Batch</span></div>
+            <div style="display:flex;flex-direction:column;align-items:center;gap:7px;padding:12px 4px;"><span style="width:44px;height:44px;border-radius:14px;background:var(--qcream);border:1px solid var(--qbd);display:grid;place-items:center;"><svg width="19" height="19" viewBox="0 0 18 18" fill="none" stroke="#1A1410" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 1h7l4 4v12H4z"/><path d="M11 1v4h4M7 9h4M7 12h4"/></svg></span><span style="font:600 11px/1 var(--qf);color:var(--qink2);">Export</span></div>
+          </div>
+          <div style="display:flex;align-items:baseline;justify-content:space-between;padding:0 22px 10px;"><span style="font:800 15px/1 var(--qf);color:var(--qink);letter-spacing:-.018em;">Up next</span><span style="font:600 11.5px/1 var(--qf);color:var(--qink3);">3 scheduled</span></div>
+          <div style="margin:0 16px 22px;background:linear-gradient(135deg,var(--qacs) 0%,var(--qcream) 65%);border:1px solid rgba(230,107,61,.18);border-radius:18px;padding:14px 16px;display:flex;align-items:center;gap:13px;">
+            <span style="width:44px;height:44px;border-radius:13px;background:var(--qac);color:var(--qcream);display:grid;place-items:center;flex-shrink:0;box-shadow:0 6px 14px -4px rgba(230,107,61,.5);"><svg width="20" height="20" viewBox="0 0 18 18" fill="none" stroke="#FBF4EA" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="6" cy="6" r="3"/><circle cx="13" cy="7" r="2.4"/><path d="M1 16c0-3 2.4-5 5-5s5 2 5 5M11 16c0-2 1.6-4 4-4s2 1 2 2"/></svg></span>
+            <div style="flex:1;min-width:0;"><div style="font:700 13.5px/1.2 var(--qf);color:var(--qink);letter-spacing:-.008em;">May payroll</div><div style="font:500 11.5px/1.3 var(--qf);color:var(--qink2);margin-top:4px;display:flex;align-items:center;gap:5px;"><svg width="11" height="11" viewBox="0 0 16 16" fill="none" stroke="#8F7F6E" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="12" height="11" rx="1.5"/><path d="M2 6h12M5 1v3M11 1v3"/></svg>Fri 31 May · 14:00 · 8 people</div></div>
+            <div style="text-align:right;"><div style="font:800 16px/1 var(--qf);color:var(--qink);letter-spacing:-.02em;font-variant-numeric:tabular-nums;">£32,140</div><div style="margin-top:5px;"><span class="pill ac">Scheduled</span></div></div>
+          </div>
+          <div style="display:flex;align-items:baseline;justify-content:space-between;padding:0 22px 10px;"><span style="font:800 15px/1 var(--qf);color:var(--qink);letter-spacing:-.018em;">Recent activity</span><span style="font:700 11.5px/1 var(--qf);color:var(--qac);">See all →</span></div>
+          <div style="margin:0 16px;background:var(--qsurf);border:1px solid var(--qbd);border-radius:16px;overflow:hidden;">
+            <div style="display:flex;align-items:center;gap:12px;padding:12px 14px;"><span class="av" style="width:34px;height:34px;background:#D9E2D2;color:#3E5C3D;font-size:12px;">RS</span><div style="flex:1;min-width:0;"><div style="font:700 13px/1.2 var(--qf);color:var(--qink);letter-spacing:-.005em;">Reverb Studio</div><div style="font:500 11.5px/1.3 var(--qf);color:var(--qink3);margin-top:3px;">Invoice paid · Faster Payments</div></div><div style="text-align:right;"><div style="font:700 13.5px/1.2 var(--qm);color:var(--qok);letter-spacing:-.005em;">+£4,200.00</div><div style="font:500 10px/1.3 var(--qf);color:var(--qink3);margin-top:3px;letter-spacing:.04em;">09:14</div></div></div>
+            <div style="display:flex;align-items:center;gap:12px;padding:12px 14px;border-top:1px solid var(--qbd);"><span class="av" style="width:34px;height:34px;background:#EFE0CB;color:#5C4F42;font-size:12px;">HM</span><div style="flex:1;min-width:0;"><div style="font:700 13px/1.2 var(--qf);color:var(--qink);letter-spacing:-.005em;">HMRC</div><div style="font:500 11.5px/1.3 var(--qf);color:var(--qink3);margin-top:3px;">Corporation tax · debit</div></div><div style="text-align:right;"><div style="font:700 13.5px/1.2 var(--qm);color:var(--qink);letter-spacing:-.005em;">−£1,820.40</div><div style="font:500 10px/1.3 var(--qf);color:var(--qink3);margin-top:3px;letter-spacing:.04em;">Yest.</div></div></div>
+            <div style="display:flex;align-items:center;gap:12px;padding:12px 14px;border-top:1px solid var(--qbd);"><span class="av" style="width:34px;height:34px;background:#E3D5BD;color:#5C4F42;font-size:12px;">KM</span><div style="flex:1;min-width:0;"><div style="font:700 13px/1.2 var(--qf);color:var(--qink);letter-spacing:-.005em;">Klaus Müller</div><div style="font:500 11.5px/1.3 var(--qf);color:var(--qink3);margin-top:3px;">Supplier · batch · FP</div></div><div style="text-align:right;"><div style="font:700 13.5px/1.2 var(--qm);color:var(--qink);letter-spacing:-.005em;">−£2,100.00</div><div style="font:500 10px/1.3 var(--qf);color:var(--qink3);margin-top:3px;letter-spacing:.04em;">Yest.</div></div></div>
+          </div>
+          <div style="position:absolute;left:0;right:0;bottom:0;background:rgba(251,244,234,.92);backdrop-filter:blur(20px);border-top:1px solid var(--qbd);display:flex;align-items:center;justify-content:space-around;padding:10px 12px 32px;">
+            <span style="display:flex;flex-direction:column;align-items:center;gap:4px;"><svg width="20" height="20" viewBox="0 0 22 22" fill="none" stroke="#1A1410" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M2 10l9-7 9 7v10a1 1 0 01-1 1h-5v-7H9v7H3a1 1 0 01-1-1V10z"/></svg><span style="font:600 10.5px/1 var(--qf);color:var(--qink);">Home</span></span>
+            <span style="display:flex;flex-direction:column;align-items:center;gap:4px;"><svg width="20" height="20" viewBox="0 0 18 18" fill="none" stroke="#8F7F6E" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M16 2L8 10M16 2l-6 14-2-6-6-2 14-6z"/></svg><span style="font:600 10.5px/1 var(--qf);color:var(--qink3);">Pay</span></span>
+            <span style="display:flex;flex-direction:column;align-items:center;gap:4px;"><svg width="20" height="20" viewBox="0 0 18 18" fill="none" stroke="#8F7F6E" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="6" cy="6" r="3"/><circle cx="13" cy="7" r="2.4"/><path d="M1 16c0-3 2.4-5 5-5s5 2 5 5M11 16c0-2 1.6-4 4-4s2 1 2 2"/></svg><span style="font:600 10.5px/1 var(--qf);color:var(--qink3);">Payroll</span></span>
+            <span style="display:flex;flex-direction:column;align-items:center;gap:4px;"><svg width="20" height="20" viewBox="0 0 18 18" fill="none" stroke="#8F7F6E" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 1h7l4 4v12H4z"/><path d="M11 1v4h4M7 9h4M7 12h4"/></svg><span style="font:600 10.5px/1 var(--qf);color:var(--qink3);">Docs</span></span>
+          </div>
+        </div>
+        <div class="qp-home"><i></i></div>
+      </div></div>
+    </div>
+  </div>
+</section>
+
+<!-- The platform -->
+<section class="section">
+  <div class="section-inner">
+    <div class="platform-grid">
+      <div class="platform-card">
+        <span class="platform-num">01 · Pay</span>
+        <h3 class="platform-title">Real-time Faster Payments</h3>
+        <p class="platform-desc">Send and receive in GBP via your UK sort code and account number. Domestic, instant, EMI-aligned.</p>
+      </div>
+      <div class="platform-card">
+        <span class="platform-num">02 · Schedule</span>
+        <h3 class="platform-title">Payroll &amp; supplier batches</h3>
+        <p class="platform-desc">Schedule outgoing payments and upload batch files for payroll runs and recurring supplier settlements.</p>
+      </div>
+      <div class="platform-card">
+        <span class="platform-num">03 · Control</span>
+        <h3 class="platform-title">Multi-user roles</h3>
+        <p class="platform-desc">Preparer, approver and viewer permissions for finance teams that need internal approval flows.</p>
+      </div>
+      <div class="platform-card">
+        <span class="platform-num">04 · Report</span>
+        <h3 class="platform-title">Tax-ready exports</h3>
+        <p class="platform-desc">Categorised transaction data, exportable in formats your accountant or bookkeeping software can read.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="fee-section">
+  <div class="fee-glow"></div>
+  <div class="fee-mark">
+    <svg width="300" height="300" viewBox="0 0 32 32" fill="none"><circle cx="16" cy="16" r="11" stroke="#F5EDE2" stroke-width="2.2"/><path d="M22 22l5 5" stroke="#F5EDE2" stroke-width="2.6" stroke-linecap="round"/></svg>
+  </div>
+  <div class="fee-inner">
+    <div class="fee-left">
+      <span class="fee-eyebrow">Pricing — one plan</span>
+      <div class="fee-num"><span class="cur">£</span>75<span class="fee-per">/ month</span></div>
+      <span class="fee-tag">Flat monthly fee</span>
+    </div>
+    <div class="fee-right">
+      <p class="fee-note">Predictable subscription pricing. Fair-use thresholds for high-volume payments; no hidden fees.</p>
+    </div>
+  </div>
+</section>
+
+<div class="privacy-banner" id="privacy-banner" role="dialog" aria-label="Privacy notice">
+  <div class="privacy-banner-label">Privacy</div>
+  <div class="privacy-banner-text">
+    QPayments doesn't use tracking, advertising or analytics cookies. We only collect emails through the waitlist, with your consent. See our <a href="/privacy.html">privacy notice</a>.
+  </div>
+  <div class="privacy-banner-actions">
+    <button class="privacy-banner-btn" onclick="dismissPrivacyBanner()">Got it</button>
+  </div>
+</div>
+
+<footer>
+  <div class="footer-inner">
+    <div class="footer-brand">QPayments<span class="footer-dot"></span></div>
+    <div class="footer-meta">© 2026 Q Payments Ltd &nbsp;·&nbsp; London, UK</div>
+  </div>
+  <div class="legal-note">
+    <p>Q Payments Ltd is currently applying to the Financial Conduct Authority for authorisation as an Electronic Money Institution. The Firm is not yet authorised. The services described on this page will be made available subject to authorisation. Q Payments Ltd does not currently provide regulated services and is not a bank. Once authorised, customer funds will be safeguarded in accordance with the Electronic Money Regulations 2011. E-money is not protected by the Financial Services Compensation Scheme (FSCS).</p>
+    <p style="margin-top:8px;"><a href="/privacy.html" style="color: inherit; text-decoration: underline; text-decoration-color: rgba(26,20,16,0.25); text-underline-offset: 3px;">Privacy notice</a></p>
+  </div>
+</footer>
+
+<script>
+  // Nav blur on scroll
+  const nav = document.getElementById('nav');
+  window.addEventListener('scroll', () => {
+    nav.classList.toggle('scrolled', window.scrollY > 48);
+  }, { passive: true });
+
+  // Waitlist endpoint — FormSubmit.co AJAX (no signup needed).
+  // To switch destination email, change the address below and re-confirm via the activation link FormSubmit sends to that mailbox on the first submission.
+  const WAITLIST_ENDPOINT = 'https://formsubmit.co/ajax/maria@qpayments.co.uk';
+
+  async function submitForm(id) {
+    const input = document.getElementById(`${id}-email`);
+    const email = input.value.trim();
+
+    if (!email || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+      input.style.borderColor = 'var(--accent)';
+      input.focus();
+      setTimeout(() => (input.style.borderColor = ''), 1400);
+      return;
+    }
+
+    // Optimistic UI — show success immediately
+    document.getElementById(`${id}-form`).style.display = 'none';
+    document.getElementById(`${id}-success`).style.display = 'block';
+
+    try {
+      const res = await fetch(WAITLIST_ENDPOINT, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+        body: JSON.stringify({
+          email: email,
+          source: id === 'hero' ? 'hero' : 'cta',
+          page: location.href,
+          _subject: 'New QPayments waitlist signup',
+          _captcha: 'false',
+          _template: 'table'
+        })
+      });
+      if (!res.ok) console.warn('Waitlist response not ok', res.status);
+    } catch (err) {
+      console.warn('Waitlist submission failed', err);
+    }
+  }
+
+  document.getElementById('hero-email').addEventListener('keydown', e => {
+    if (e.key === 'Enter') submitForm('hero');
+  });
+
+  // Privacy banner — show on first visit, dismiss persists in localStorage.
+  // We don't actually set any tracking/advertising/analytics cookies; this
+  // banner is informational and acknowledges our data-collection posture.
+  const PRIVACY_KEY = 'qp-privacy-acknowledged-v1';
+  const privacyBanner = document.getElementById('privacy-banner');
+  if (privacyBanner && !localStorage.getItem(PRIVACY_KEY)) {
+    setTimeout(() => privacyBanner.classList.add('show'), 1200);
+  }
+  function dismissPrivacyBanner() {
+    try { localStorage.setItem(PRIVACY_KEY, '1'); } catch (e) {}
+    privacyBanner.classList.remove('show');
+    setTimeout(() => privacyBanner.style.display = 'none', 600);
+  }
+</script>
+
+</body>
+</html>
