@@ -811,11 +811,13 @@
     }
 
     .footer-meta {
-      font-family: var(--mono);
-      font-size: 10px;
-      letter-spacing: 0.14em;
-      text-transform: uppercase;
-      color: var(--ink-4);
+      font-family: var(--display);
+      font-size: 11.5px;
+      line-height: 1.55;
+      letter-spacing: -0.002em;
+      color: var(--ink-3);
+      text-align: right;
+      max-width: 52ch;
     }
 
     .legal-note {
@@ -983,6 +985,7 @@
       .fee-right { border-left: none; padding-left: 0; padding-top: 36px; border-top: 1px solid rgba(245,237,226,0.16); }
       .fee-mark { display: none; }
       .footer-inner { padding: 24px; flex-direction: column; gap: 12px; align-items: flex-start; }
+      .footer-meta { text-align: left; max-width: none; }
       .legal-note { padding: 0 24px 24px; }
     }
     @media (min-width: 901px) and (max-width: 1199px) {
@@ -1143,7 +1146,7 @@
       <div class="platform-card">
         <span class="platform-num">01 · Pay</span>
         <h3 class="platform-title">Real-time Faster Payments</h3>
-        <p class="platform-desc">Send and receive in GBP via your UK sort code and account number. Domestic, instant, EMI-aligned.</p>
+        <p class="platform-desc">Send and receive GBP payments via your UK sort code and account number using the Faster Payments network.</p>
       </div>
       <div class="platform-card">
         <span class="platform-num">02 · Schedule</span>
@@ -1176,7 +1179,7 @@
       <span class="fee-tag">Flat monthly fee</span>
     </div>
     <div class="fee-right">
-      <p class="fee-note">Predictable subscription pricing. Fair-use thresholds for high-volume payments; no hidden fees.</p>
+      <p class="fee-note">Fair-use thresholds may apply for unusually high payment volumes. Full pricing information will be provided before onboarding.</p>
     </div>
   </div>
 </section>
@@ -1194,10 +1197,10 @@
 <footer>
   <div class="footer-inner">
     <div class="footer-brand">QPayments<span class="footer-dot"></span></div>
-    <div class="footer-meta">© 2026 Q Payments Ltd &nbsp;·&nbsp; London, UK</div>
+    <div class="footer-meta">© 2026 Q Payments Ltd (Company No. 16170724), registered in England and Wales.<br>Registered office: 411 Oxford Street, Office 101, London, W1C&nbsp;2PE.</div>
   </div>
   <div class="legal-note">
-    <p>Q Payments Ltd is currently applying to the Financial Conduct Authority for authorisation as an Electronic Money Institution. The Firm is not yet authorised. The services described on this page will be made available subject to authorisation. Q Payments Ltd does not currently provide regulated services and is not a bank. Once authorised, customer funds will be safeguarded in accordance with the Electronic Money Regulations 2011. E-money is not protected by the Financial Services Compensation Scheme (FSCS).</p>
+    <p>Q Payments Ltd is currently applying to the Financial Conduct Authority for authorisation as an Electronic Money Institution. The Firm is not yet authorised. The services described on this page will be made available subject to authorisation. Q Payments Ltd does not currently provide regulated services and is not a bank. Once authorised, customer funds will be safeguarded in accordance with the Electronic Money Regulations 2011. E-money is not protected by the Financial Services Compensation Scheme (FSCS). Product images are illustrative and may change before launch.</p>
     <p style="margin-top:8px;"><a href="/privacy.html" style="color: inherit; text-decoration: underline; text-decoration-color: rgba(26,20,16,0.25); text-underline-offset: 3px;">Privacy notice</a></p>
   </div>
 </footer>
