@@ -10,9 +10,21 @@ landing.html
 architecture.html
 ch-access.html
 competitors.html
+anna-money.html
 features.html
 formation.html
 mockup.html
 services.html
 QPayments-Pitch-Deck.pdf
 tmp-*.pdf
+.superpowers/
+
+# Internal strategy docs — must NOT be served from GitHub Pages
+00-executive-summary.md
+01-competitive-analysis.md
+02-positioning.md
+03-feature-architecture.md
+04-screen-plan.md
+05-competitive-advantage.md
+06-companies-house-access-plan.md
+docs/
