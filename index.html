@@ -397,12 +397,13 @@
       position: fixed;
       bottom: 24px;
       left: 24px;
-      max-width: 460px;
+      max-width: 520px;
       background: var(--ink);
       color: var(--canvas);
-      padding: 22px 24px;
+      padding: 14px 18px;
       display: none;
-      flex-direction: column;
+      flex-direction: row;
+      align-items: center;
       gap: 16px;
       z-index: 500;
       box-shadow: 0 32px 64px -16px rgba(26,20,16,0.5);
@@ -423,12 +424,14 @@
       letter-spacing: 0.22em;
       text-transform: uppercase;
       color: rgba(245,237,226,0.5);
+      display: none;
     }
 
     .privacy-banner-text {
-      font-size: 13.5px;
-      line-height: 1.6;
+      font-size: 12.5px;
+      line-height: 1.5;
       color: rgba(245,237,226,0.85);
+      flex: 1;
     }
 
     .privacy-banner-text a {
@@ -447,6 +450,7 @@
       display: flex;
       justify-content: flex-end;
       gap: 10px;
+      flex-shrink: 0;
     }
 
     .privacy-banner-btn {
@@ -470,12 +474,19 @@
 
     @media (max-width: 720px) {
       .privacy-banner {
-        left: 16px;
-        right: 16px;
-        bottom: 16px;
+        left: 0;
+        right: 0;
+        bottom: 0;
         max-width: none;
-        padding: 20px;
+        padding: 12px 16px;
+        flex-direction: row;
+        align-items: center;
+        gap: 14px;
+        box-shadow: 0 -8px 24px -12px rgba(26,20,16,0.4);
       }
+      .privacy-banner-text { font-size: 12px; line-height: 1.45; flex: 1; }
+      .privacy-banner-actions { flex-shrink: 0; }
+      .privacy-banner-btn { padding: 9px 14px; font-size: 9.5px; }
     }
 
     /* ── features ────────────────────────────────────── */
@@ -980,8 +991,10 @@
       .nav-link { display: none; }
       .nav-pill { padding: 8px 14px; font-size: 9.5px; letter-spacing: 0.1em; }
 
-      .hero { grid-template-columns: 1fr; padding: 100px 24px 60px; gap: 48px; min-height: auto; }
-      .hero-headline { font-size: clamp(26px, 7.6vw, 46px); }
+      .hero { grid-template-columns: minmax(0, 1fr); padding: 100px 24px 60px; gap: 48px; min-height: auto; }
+      .hero-left, .hero-right { min-width: 0; max-width: 100%; }
+      .hero-headline { font-size: clamp(26px, 7vw, 46px); }
+      .hero-desc, .form-consent { max-width: none; }
       .hero-headline .line-1, .hero-headline .line-2 { white-space: normal; }
       .hero-right { height: 400px; margin-bottom: 24px; }
       .phones-group { --qp-scale: 0.42; }
