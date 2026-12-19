@@ -5,42 +5,70 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>QPayments — GBP payment accounts for UK limited companies and LLPs</title>
   <meta name="description" content="A GBP e&#8209;money payment account for UK limited companies and LLPs. Faster Payments, scheduled payroll, batch supplier payments and tax-ready exports. No cards. Coming 2027.">
-  <meta name="theme-color" content="#F5EDE2">
+  <meta name="theme-color" content="#F5F1EA">
   <link rel="icon" type="image/svg+xml" href="/favicon.svg">
   <link rel="alternate icon" href="/favicon.svg">
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@400;500;600;700&family=Source+Serif+4:opsz,wght@8..60,400;8..60,500;8..60,600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Source+Sans+3:wght@400..700&family=Source+Serif+4:opsz,wght@8..60,300..700&display=swap" rel="stylesheet">
 
   <style>
-    /* ── tokens ──────────────────────────────────────── */
+    /* ── tokens ──────────────────────────────────────────────
+       colour (contrast ratios are against --paper unless noted)
+       --paper     #F5F1EA  page background
+       --paper-2   #EEE8DE  quiet band (safeguarding)
+       --surface   #FCFAF6  raised: panels, inputs, phone cards
+       --ink       #1C1814  headings, body on paper   15.7:1
+       --text-2    #4A423A  body copy                  8.8:1
+       --text-3    #675E55  secondary / small print    5.6:1 (5.2:1 on paper-2)
+       --rule      #DDD5C9  hairlines
+       --rule-2    #C6BCAE  stronger rules, input borders
+       --accent    #B84A1F  rust: brand dot, link underline, focus, data spots  4.6:1
+       --ok        #356148  muted success green (illustrations)                 6.3:1
+       --on-ink    #F5F1EA  text on the dark band     15.7:1 on ink
+       --on-ink-2  #BDB3A6  secondary on dark band     8.5:1 on ink
+    ──────────────────────────────────────────────────────── */
     :root {
-      --canvas:  #F5EDE2;
-      --paper:   #FBF7F1;
-      --sand:    #EDE3D6;
-      --ink:     #1A1410;
-      --ink-2:   #463B33;
-      --ink-3:   #6B5D52;
-      --ink-4:   #B5A495;
-      --rule:    rgba(26,20,16,0.13);
-      --rule-2:  rgba(26,20,16,0.22);
-      --accent:  #B84A1F;
-      --ok:      #2E6446;
+      --paper:    #F5F1EA;
+      --paper-2:  #EEE8DE;
+      --surface:  #FCFAF6;
+      --ink:      #1C1814;
+      --text-2:   #4A423A;
+      --text-3:   #675E55;
+      --text-4:   #A79C8F;   /* decorative only (illustration strokes), never text */
+      --rule:     #DDD5C9;
+      --rule-2:   #C6BCAE;
+      --accent:   #B84A1F;
+      --accent-tint: #F3E3D9;
+      --ok:       #356148;
+      --ok-tint:  #DFE9E1;
+      --on-ink:   #F5F1EA;
+      --on-ink-2: #BDB3A6;
+      --on-ink-rule: #3A332C;
 
-      --serif: 'Source Serif 4', 'Source Serif Pro', Georgia, 'Times New Roman', serif;
-      --sans:  'Public Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Arial, sans-serif;
+      --serif: 'Source Serif 4', Georgia, 'Times New Roman', serif;
+      --sans:  'Source Sans 3', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Arial, sans-serif;
+
+      /* 8px spacing scale */
+      --s1: 8px;  --s2: 16px; --s3: 24px; --s4: 32px; --s5: 40px;
+      --s6: 48px; --s8: 64px; --s10: 80px; --s12: 96px; --s16: 128px;
 
       /* type scale */
-      --fs-display: clamp(2.375rem, 1.55rem + 3.1vw, 4rem);     /* 38 → 64 */
-      --fs-h2:      clamp(1.875rem, 1.35rem + 1.75vw, 2.75rem); /* 30 → 44 */
-      --fs-h3:      1.1875rem;                                  /* 19 */
-      --fs-lead:    clamp(1.0625rem, 0.98rem + 0.3vw, 1.1875rem); /* 17 → 19 */
-      --fs-body:    1rem;                                       /* 16 */
-      --fs-small:   0.875rem;                                   /* 14 */
+      --fs-display: clamp(2.25rem, 1.55rem + 3vw, 4.25rem);      /* 36 → 68 */
+      --fs-h2:      clamp(2rem, 1.45rem + 1.7vw, 2.875rem);      /* 32 → 46 */
+      --fs-h3:      1.25rem;                                     /* 20 */
+      --fs-lead:    clamp(1.1875rem, 1.12rem + 0.3vw, 1.3125rem); /* 19 → 21 */
+      --fs-body:    1.0625rem;                                   /* 17 */
+      --fs-small:   0.9375rem;                                   /* 15 */
+      --fs-micro:   0.875rem;                                    /* 14 */
 
-      --gutter: 56px;
-      --max: 1240px;
+      --section-y: var(--s16);
+      --gutter: 64px;
+      --max: 1216px;
+
+      --link-thickness: 1px;
+      --link-offset: 0.22em;
     }
 
     *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
@@ -54,20 +82,42 @@
     }
 
     body {
-      background: var(--canvas);
+      background: var(--paper);
       color: var(--ink);
       font-family: var(--sans);
       font-size: var(--fs-body);
       line-height: 1.6;
       overflow-x: hidden;
       font-feature-settings: 'kern' 1;
+      font-variant-numeric: lining-nums;
     }
 
-    section[id], [id="disclosure"] { scroll-margin-top: 88px; }
+    section[id], [id="disclosure"] { scroll-margin-top: 96px; }
 
+    ::selection { background: var(--accent-tint); color: var(--ink); }
+
+    /* links: one style everywhere */
     a { color: inherit; }
+    .link, .small a, .lead a, .body a, .form-consent a, .legal-note a, .privacy-banner-text a {
+      color: inherit;
+      text-decoration: underline;
+      text-decoration-thickness: var(--link-thickness);
+      text-decoration-color: var(--accent);
+      text-underline-offset: var(--link-offset);
+      transition: text-decoration-thickness .15s, color .15s;
+    }
+    .link:hover, .small a:hover, .lead a:hover, .body a:hover, .form-consent a:hover, .legal-note a:hover, .privacy-banner-text a:hover {
+      color: var(--ink);
+      text-decoration-thickness: 2px;
+    }
 
-    :focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+    /* focus: same ring everywhere */
+    :focus { outline: none; }
+    :focus-visible {
+      outline: 2px solid var(--accent);
+      outline-offset: 3px;
+      border-radius: 4px;
+    }
 
     .wrap {
       max-width: calc(var(--max) + var(--gutter) * 2);
@@ -76,63 +126,63 @@
       padding-right: var(--gutter);
     }
 
+    .nobr { white-space: nowrap; }
+
     /* ── type ────────────────────────────────────────── */
-    .display, .h2 {
+    .display, .h2, .fee-title, .fee-num {
       font-family: var(--serif);
-      font-weight: 500;
-      color: var(--ink);
       font-optical-sizing: auto;
-      text-wrap: balance;
+      color: var(--ink);
+      font-variant-numeric: lining-nums;
     }
     .display {
       font-size: var(--fs-display);
-      line-height: 1.07;
-      letter-spacing: -0.012em;
+      font-weight: 440;
+      line-height: 1.06;
+      letter-spacing: -0.014em;
+      text-wrap: balance;
     }
     .h2 {
       font-size: var(--fs-h2);
-      line-height: 1.14;
-      letter-spacing: -0.008em;
+      font-weight: 450;
+      line-height: 1.12;
+      letter-spacing: -0.01em;
+      text-wrap: balance;
     }
     .h3 {
       font-family: var(--sans);
       font-weight: 600;
       font-size: var(--fs-h3);
-      line-height: 1.32;
-      letter-spacing: -0.006em;
+      line-height: 1.35;
+      letter-spacing: -0.003em;
       color: var(--ink);
       text-wrap: balance;
     }
     .lead {
       font-size: var(--fs-lead);
       line-height: 1.55;
-      color: var(--ink-2);
-      max-width: 60ch;
+      letter-spacing: 0;
+      color: var(--text-2);
+      max-width: 58ch;
       text-wrap: pretty;
     }
     .body {
       font-size: var(--fs-body);
-      line-height: 1.6;
-      color: var(--ink-2);
+      line-height: 1.625;
+      color: var(--text-2);
       text-wrap: pretty;
     }
     .small {
       font-size: var(--fs-small);
       line-height: 1.55;
-      color: var(--ink-3);
+      color: var(--text-3);
+      text-wrap: pretty;
     }
-    .small a, .lead a, .body a {
-      text-decoration: underline;
-      text-decoration-thickness: 1px;
-      text-decoration-color: var(--rule-2);
-      text-underline-offset: 3px;
-      transition: color .2s, text-decoration-color .2s;
-    }
-    .small a:hover, .lead a:hover, .body a:hover { color: var(--accent); text-decoration-color: currentColor; }
+    p { text-wrap: pretty; }
 
     /* ── reveal ──────────────────────────────────────── */
     @keyframes slideUp {
-      from { opacity: 0; transform: translateY(14px); }
+      from { opacity: 0; transform: translateY(12px); }
       to   { opacity: 1; transform: translateY(0);    }
     }
     .reveal {
@@ -149,25 +199,27 @@
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      gap: 8px;
+      gap: var(--s1);
       height: 52px;
-      padding: 0 24px;
+      padding: 0 var(--s3);
       border-radius: 8px;
       border: 1px solid var(--ink);
       background: var(--ink);
-      color: var(--canvas);
+      color: var(--on-ink);
       font-family: var(--sans);
-      font-size: 16px;
+      font-size: 17px;
       font-weight: 600;
       line-height: 1;
       letter-spacing: 0;
       text-decoration: none;
       white-space: nowrap;
       cursor: pointer;
-      transition: background .2s, border-color .2s;
+      transition: background .2s, border-color .2s, box-shadow .2s;
     }
-    .btn:hover { background: #3A2E26; border-color: #3A2E26; }
-    .btn-sm { height: 42px; padding: 0 18px; font-size: 15px; }
+    .btn:hover { background: #3A322B; border-color: #3A322B; }
+    .btn:active { background: #000; }
+    .btn:focus-visible { outline: none; box-shadow: 0 0 0 3px var(--paper), 0 0 0 5px var(--accent); }
+    .btn-sm { height: 44px; padding: 0 var(--s2); font-size: 16px; }
 
     /* ── nav ─────────────────────────────────────────── */
     nav {
@@ -181,12 +233,12 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
-      height: 76px;
+      height: 80px;
     }
     nav.scrolled {
-      background: rgba(245,237,226,0.92);
-      backdrop-filter: blur(14px);
-      -webkit-backdrop-filter: blur(14px);
+      background: rgba(245,241,234,0.92);
+      backdrop-filter: blur(14px) saturate(140%);
+      -webkit-backdrop-filter: blur(14px) saturate(140%);
       border-bottom-color: var(--rule);
     }
 
@@ -194,7 +246,7 @@
       font-family: var(--sans);
       font-weight: 700;
       font-size: 19px;
-      letter-spacing: -0.015em;
+      letter-spacing: -0.025em;
       color: var(--ink);
       text-decoration: none;
       display: inline-flex;
@@ -209,102 +261,99 @@
       flex-shrink: 0;
     }
 
-    .nav-right { display: flex; align-items: center; gap: 32px; }
+    .nav-right { display: flex; align-items: center; gap: var(--s4); }
     .nav-link {
-      font-size: 15px;
+      font-size: 16px;
       font-weight: 500;
-      color: var(--ink-2);
+      color: var(--text-2);
       text-decoration: none;
-      padding: 8px 0;
+      padding: var(--s1) 0;
+      text-decoration-thickness: var(--link-thickness);
+      text-underline-offset: 6px;
       transition: color 0.2s;
     }
-    .nav-link:hover { color: var(--ink); text-decoration: underline; text-underline-offset: 6px; text-decoration-thickness: 1px; }
+    .nav-link:hover { color: var(--ink); text-decoration: underline; text-decoration-color: var(--accent); }
 
     /* ── hero ────────────────────────────────────────── */
     .hero { position: relative; z-index: 1; }
     .hero .wrap {
       display: grid;
-      grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
+      grid-template-columns: minmax(0, 1.12fr) minmax(0, 1fr);
       align-items: center;
-      gap: 64px;
-      padding-top: 148px;
-      padding-bottom: 72px;
+      gap: var(--s8);
+      padding-top: calc(80px + var(--s10));
+      padding-bottom: var(--s10);
     }
 
-    .hero-left { display: flex; flex-direction: column; max-width: 620px; }
-
-    .hero-headline { margin-bottom: 28px; }
+    .hero-left { display: flex; flex-direction: column; max-width: 640px; }
+    .hero-headline { margin-bottom: var(--s3); }
 
     .hero-desc {
       font-size: var(--fs-lead);
       line-height: 1.55;
-      color: var(--ink-2);
-      max-width: 50ch;
-      margin-bottom: 44px;
-      text-wrap: pretty;
+      letter-spacing: 0;
+      color: var(--text-2);
+      max-width: 54ch;
+      margin-bottom: var(--s6);
     }
 
-    .hero-form-col { display: flex; flex-direction: column; max-width: 520px; }
+    .hero-form-col { display: flex; flex-direction: column; max-width: 512px; }
 
     .form-label {
-      font-size: 15px;
+      font-size: 16px;
       font-weight: 600;
       line-height: 1.4;
+      letter-spacing: 0;
       color: var(--ink);
-      margin-bottom: 12px;
+      margin-bottom: var(--s2);
     }
 
-    .form-row { display: flex; gap: 8px; }
+    .form-row { display: flex; gap: var(--s1); }
 
     .email-input {
       flex: 1;
       min-width: 0;
       height: 52px;
-      padding: 0 16px;
-      background: #FFFCF8;
-      border: 1px solid rgba(26,20,16,0.28);
+      padding: 0 var(--s2);
+      background: var(--surface);
+      border: 1px solid var(--rule-2);
       border-radius: 8px;
       font-family: var(--sans);
-      font-size: 16px;
+      font-size: 17px;
       color: var(--ink);
       outline: none;
       transition: border-color 0.2s, box-shadow 0.2s;
       -webkit-appearance: none;
       appearance: none;
     }
-    .email-input::placeholder { color: #9C8C7F; }
-    .email-input:focus { border-color: var(--ink); box-shadow: 0 0 0 3px rgba(184,74,31,0.18); }
+    .email-input::placeholder { color: #8E8478; }
+    .email-input:hover { border-color: #ABA092; }
+    .email-input:focus { border-color: var(--ink); box-shadow: 0 0 0 3px rgba(184,74,31,0.22); }
 
     .form-success {
       display: none;
-      font-size: 16px;
+      font-size: 17px;
       font-weight: 500;
       line-height: 1.5;
       color: var(--ink);
-      padding: 14px 16px 14px 44px;
+      padding: 14px var(--s2) 14px 44px;
       border-radius: 8px;
-      background: #E4ECE2 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='18' height='18' viewBox='0 0 18 18' fill='none' stroke='%232E6446' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4 9.5l3.2 3.2L14 5.5'/%3E%3C/svg%3E") no-repeat 16px 16px;
+      border: 1px solid #C5D6C9;
+      background: var(--ok-tint) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='18' height='18' viewBox='0 0 18 18' fill='none' stroke='%23356148' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4 9.5l3.2 3.2L14 5.5'/%3E%3C/svg%3E") no-repeat 16px 16px;
     }
 
     .form-consent {
       font-size: var(--fs-small);
       line-height: 1.55;
-      color: var(--ink-3);
+      color: var(--text-3);
       max-width: 52ch;
-      margin-top: 14px;
+      margin-top: var(--s2);
     }
-    .form-consent a {
-      color: var(--ink-2);
-      text-decoration: underline;
-      text-decoration-color: var(--rule-2);
-      text-underline-offset: 3px;
-    }
-    .form-consent a:hover { color: var(--accent); }
 
-    /* ── phone mock-ups ──────────────────────────────── */
+    /* ── phone mock-ups (share the page tokens) ──────── */
     .hero-right {
       position: relative;
-      height: 620px;
+      height: 624px;
       display: flex;
       flex-direction: column;
       justify-content: flex-end;
@@ -316,17 +365,17 @@
       --qp-scale: 0.62;
       --qf: var(--sans);
       --qm: var(--sans);
-      --qc: #F5EDE2; --qcream: #FBF6EF; --qsurf: #fff;
-      --qink: #1A1410; --qink2: #5C4F42; --qink3: #85766A; --qink4: #B8A895;
-      --qbd: #E4D9C9; --qbds: #C8B8A2;
-      --qac: #B84A1F; --qacs: #F6E3D6; --qok: #2E6446; --qoks: #DBEDE2;
+      --qc: var(--paper); --qcream: var(--surface); --qsurf: #FFFFFF;
+      --qink: var(--ink); --qink2: var(--text-2); --qink3: var(--text-3); --qink4: var(--text-4);
+      --qbd: var(--rule); --qbds: var(--rule-2);
+      --qac: var(--accent); --qacs: var(--accent-tint); --qok: var(--ok); --qoks: var(--ok-tint);
     }
     .mock-caption {
-      margin-top: 28px;
+      margin-top: var(--s4);
       text-align: center;
-      font-size: 13px;
+      font-size: var(--fs-micro);
       line-height: 1.4;
-      color: var(--ink-3);
+      color: var(--text-3);
     }
 
     .phone-mock {
@@ -335,7 +384,7 @@
       height: calc(820px * var(--qp-scale));
       overflow: hidden;
       border-radius: calc(48px * var(--qp-scale));
-      box-shadow: 0 0 0 1px rgba(26,20,16,0.06), 0 30px 60px -24px rgba(26,20,16,0.28), 0 12px 24px -12px rgba(26,20,16,0.12);
+      box-shadow: 0 0 0 1px rgba(28,24,20,0.07), 0 32px 64px -28px rgba(28,24,20,0.30), 0 12px 24px -12px rgba(28,24,20,0.10);
     }
     .qp {
       width: 380px; height: 820px;
@@ -347,7 +396,7 @@
       background: #F2F2F7;
       font-family: var(--qf);
     }
-    .qp * { font-variant-numeric: tabular-nums !important; }
+    .qp * { font-variant-numeric: tabular-nums lining-nums !important; }
     .qp-island {
       position: absolute; top: 11px; left: 50%; transform: translateX(-50%);
       width: 126px; height: 37px; border-radius: 24px; background: #000; z-index: 50;
@@ -366,17 +415,17 @@
     }
     .qp-home i { width: 139px; height: 5px; border-radius: 100px; background: rgba(0,0,0,0.25); display: block; }
     .scr { width: 100%; min-height: 100%; height: 100%; background: var(--qc); overflow: hidden; }
-    .av { border-radius: 999px; display: grid; place-items: center; flex-shrink: 0; font-family: var(--qf); font-weight: 600; }
+    .av { border-radius: 999px; display: grid; place-items: center; flex-shrink: 0; font-family: var(--qf); font-weight: 600; background: var(--paper-2); color: var(--text-2); }
     .pill { display: inline-flex; align-items: center; gap: 5px; padding: 5px 10px; border-radius: 999px; font: 600 11.5px/1 var(--qf); }
     .pill.ac { background: var(--qacs); color: var(--qac); }
 
-    .phone-mock.p1 { left: 2%; bottom: 28px; transform: rotate(-4deg); z-index: 1; }
+    .phone-mock.p1 { left: 2%; bottom: 32px; transform: rotate(-4deg); z-index: 1; }
     .phone-mock.p3 { right: 2%; bottom: 0; transform: rotate(4deg); z-index: 2; }
 
     /* ── sections (shared) ───────────────────────────── */
     .section { position: relative; z-index: 1; }
-    .section > .wrap { padding-top: 112px; padding-bottom: 112px; position: relative; }
-    .hero + .section > .wrap { padding-top: 88px; }
+    .section > .wrap { padding-top: var(--section-y); padding-bottom: var(--section-y); position: relative; }
+    .hero + .section > .wrap { padding-top: var(--s12); }
     .section + .section > .wrap::before {
       content: '';
       position: absolute;
@@ -389,38 +438,44 @@
     .product-grid {
       display: grid;
       grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
-      gap: 48px 80px;
+      gap: var(--s6) var(--s10);
       align-items: start;
     }
-    .product-grid .h2 { max-width: 18ch; }
+    .product-grid .h2 { max-width: 13ch; }
     .features {
       list-style: none;
       display: grid;
       grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 56px 56px;
+      gap: var(--s6) var(--s6);
     }
-    .features li { padding-top: 22px; border-top: 1px solid var(--rule-2); }
-    .features .h3 { margin-bottom: 10px; }
+    .features li { padding-top: var(--s3); border-top: 1px solid var(--rule-2); }
+    .features .h3 { margin-bottom: var(--s1); }
     .features .body { max-width: 42ch; }
 
     /* demo */
-    .demo-head { max-width: 760px; margin-bottom: 64px; }
-    .demo-head .h2 { margin-bottom: 20px; }
+    .demo-head {
+      display: grid;
+      grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+      gap: var(--s3) var(--s10);
+      align-items: end;
+      margin-bottom: var(--s8);
+    }
+    .demo-head .lead { max-width: 56ch; }
 
     .demo-grid {
       display: grid;
       grid-template-columns: repeat(3, minmax(0, 1fr));
-      gap: 40px 32px;
+      gap: var(--s6) var(--s4);
     }
     .demo-card { min-width: 0; margin: 0; }
     .demo-art {
       position: relative;
       aspect-ratio: 36 / 23;
-      background: var(--paper);
+      background: var(--surface);
       border: 1px solid var(--rule);
       border-radius: 12px;
       overflow: hidden;
-      margin-bottom: 24px;
+      margin-bottom: var(--s3);
     }
     .demo-art svg, .safe-art svg {
       position: absolute;
@@ -430,30 +485,34 @@
       display: block;
       font-family: var(--sans);
     }
-    .demo-card .h3 { margin-bottom: 8px; }
+    /* Source Sans has a small x-height; nudge the drawn labels up so they read at the same size as before */
+    .demo-art text, .safe-art text { font-size-adjust: ex-height 0.53; }
+    .demo-card .h3 { margin-bottom: var(--s1); }
     .demo-card .body { max-width: 46ch; }
 
     .demo-foot {
-      margin-top: 56px;
-      padding-top: 24px;
+      margin-top: var(--s8);
+      padding-top: var(--s3);
       border-top: 1px solid var(--rule);
       display: grid;
       grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
-      gap: 12px 32px;
+      gap: var(--s2) var(--s4);
       align-items: baseline;
     }
-    .demo-more { font-size: var(--fs-small); line-height: 1.55; color: var(--ink-2); justify-self: end; text-align: right; }
+    .demo-foot .small { max-width: 64ch; }
+    .demo-more { font-size: var(--fs-small); line-height: 1.55; color: var(--text-2); justify-self: end; text-align: right; }
     .demo-more strong { font-weight: 600; color: var(--ink); }
 
     /* ── SVG palette (classes, so the vector art follows the tokens) ── */
-    .f-ink { fill: var(--ink); }     .f-2 { fill: var(--ink-2); }   .f-3 { fill: var(--ink-3); }
-    .f-4 { fill: var(--ink-4); }     .f-ac { fill: var(--accent); } .f-card { fill: #F3EBE0; }
-    .f-canvas { fill: var(--paper); } .f-white { fill: #FFFDF9; }
-    .f-ok { fill: var(--ok); } .f-okbg { fill: #DFEBE0; } .f-warnbg { fill: #F6E1D3; }
-    .s-bd { stroke: rgba(26,20,16,0.16); } .s-ink { stroke: var(--ink); } .s-3 { stroke: var(--ink-3); }
-    .s-4 { stroke: var(--ink-4); } .s-ac { stroke: var(--accent); } .s-ok { stroke: var(--ok); }
-    .s-white { stroke: #FFFDF9; }
-    .num { font-variant-numeric: tabular-nums; }
+    .f-ink { fill: var(--ink); }     .f-2 { fill: var(--text-2); }   .f-3 { fill: var(--text-3); }
+    .f-4 { fill: var(--text-4); }    .f-ac { fill: var(--accent); }  .f-card { fill: var(--paper-2); }
+    .f-canvas { fill: var(--surface); } .f-white { fill: #FFFFFF; } .f-paper { fill: var(--paper); }
+    .f-ok { fill: var(--ok); } .f-okbg { fill: var(--ok-tint); } .f-warnbg { fill: var(--accent-tint); }
+    .f-actint { fill: rgba(184,74,31,0.12); }
+    .s-bd { stroke: var(--rule); } .s-bd2 { stroke: var(--rule-2); } .s-ink { stroke: var(--ink); } .s-3 { stroke: var(--text-3); }
+    .s-4 { stroke: var(--text-4); } .s-ac { stroke: var(--accent); } .s-ok { stroke: var(--ok); }
+    .s-white { stroke: #FFFFFF; }
+    .num { font-variant-numeric: tabular-nums lining-nums; }
     .w7 { font-weight: 700; } .w6 { font-weight: 600; } .w5 { font-weight: 500; }
 
     /* animation control: paused until on screen, static final frame if motion is reduced */
@@ -464,7 +523,6 @@
                 animation-fill-mode: forwards !important; animation-delay: 0s !important;
                 animation-play-state: running !important; }
     }
-
     /* A — approvals */
     .a1 .prog { stroke-dasharray: 224; stroke-dashoffset: 224; animation: a1prog 7s cubic-bezier(.3,.7,.2,1) infinite; }
     .a1 .chip { animation: a1chip 7s cubic-bezier(.3,.7,.2,1) infinite; }
@@ -495,12 +553,12 @@
     .a2 .p0 { opacity: 0; animation: a2p0 10s linear infinite; }
     .a2 .p1 { opacity: 0; animation: a2p1 10s linear infinite; }
     .a2 .p2 { opacity: 0; animation: a2p2 10s linear infinite; }
-    .a2 .ring { stroke: rgba(26,20,16,0.16); animation: a2ring 10s linear infinite; }
+    .a2 .ring { stroke: var(--rule-2); animation: a2ring 10s linear infinite; }
     @keyframes a2typeA { 0%,3% { transform: scaleX(0) } 15%,100% { transform: scaleX(1) } }
     @keyframes a2typeB { 0%,53% { transform: scaleX(0) } 68%,100% { transform: scaleX(1) } }
     @keyframes a2txtA { 0%,48% { opacity: 1 } 52%,100% { opacity: 0 } }
     @keyframes a2txtB { 0%,52% { opacity: 0 } 53%,100% { opacity: 1 } }
-    @keyframes a2ring { 0%,2% { stroke: var(--ink) } 16%,52% { stroke: rgba(26,20,16,0.16) } 53% { stroke: var(--ink) } 69%,100% { stroke: rgba(26,20,16,0.16) } }
+    @keyframes a2ring { 0%,2% { stroke: var(--ink) } 16%,52% { stroke: var(--rule-2) } 53% { stroke: var(--ink) } 69%,100% { stroke: var(--rule-2) } }
     @keyframes a2p0 { 0%,16% { opacity: 0 } 18%,26% { opacity: 1 } 28%,68% { opacity: 0 } 70%,78% { opacity: 1 } 80%,100% { opacity: 0 } }
     @keyframes a2p2 { 0%,28% { opacity: 0 } 30%,50% { opacity: 1 } 52%,100% { opacity: 0 } }
     @keyframes a2p1 { 0%,80% { opacity: 0 } 82%,100% { opacity: 1 } }
@@ -538,198 +596,196 @@
     .safe-section {
       position: relative;
       z-index: 1;
-      background: var(--sand);
+      background: var(--paper-2);
+      border-top: 1px solid var(--rule);
+      border-bottom: 1px solid var(--rule);
     }
     .safe-section .wrap {
-      padding-top: 120px;
-      padding-bottom: 120px;
+      padding-top: var(--section-y);
+      padding-bottom: var(--section-y);
       display: grid;
       grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
-      gap: 56px 96px;
+      gap: var(--s6) var(--s12);
       align-items: start;
     }
     .safe-head { min-width: 0; }
-    .safe-head .h2 { margin-bottom: 20px; }
-    .safe-head .lead { margin-bottom: 44px; max-width: 52ch; }
+    .safe-head .h2 { margin-bottom: var(--s3); }
+    .safe-head .lead { margin-bottom: var(--s6); max-width: 50ch; }
 
     .safe-art {
       position: relative;
       aspect-ratio: 44 / 30;
       max-width: 560px;
-      background: var(--paper);
+      background: var(--surface);
       border: 1px solid var(--rule);
       border-radius: 12px;
       overflow: hidden;
     }
 
     .safe-points { min-width: 0; list-style: none; }
-    .safe-point { padding: 28px 0; border-top: 1px solid var(--rule-2); }
-    .safe-point:first-child { border-top-color: var(--ink); padding-top: 24px; }
-    .safe-point .h3 { margin-bottom: 8px; }
+    .safe-point { padding: var(--s4) 0; border-top: 1px solid var(--rule-2); }
+    .safe-point:first-child { border-top-color: var(--ink); padding-top: var(--s3); }
+    .safe-point .h3 { margin-bottom: var(--s1); }
     .safe-point .body { max-width: 54ch; }
-    .safe-foot { padding-top: 24px; border-top: 1px solid var(--rule-2); }
+    .safe-foot { padding-top: var(--s3); border-top: 1px solid var(--rule-2); }
 
     /* ── pricing ─────────────────────────────────────── */
-    .fee-section { position: relative; z-index: 1; background: var(--ink); color: var(--canvas); }
+    .fee-section { position: relative; z-index: 1; background: var(--ink); color: var(--on-ink); }
     .fee-section .wrap {
-      padding-top: 104px;
-      padding-bottom: 104px;
+      padding-top: var(--s16);
+      padding-bottom: var(--s16);
       display: grid;
       grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
-      gap: 40px 96px;
+      gap: var(--s5) var(--s12);
       align-items: end;
     }
     .fee-title {
-      font-family: var(--serif);
-      font-size: clamp(1.625rem, 1.3rem + 1vw, 2.125rem);
-      font-weight: 500;
+      font-size: clamp(1.75rem, 1.4rem + 1vw, 2.25rem);
+      font-weight: 420;
       line-height: 1.2;
-      letter-spacing: -0.005em;
-      color: var(--canvas);
-      margin-bottom: 28px;
+      letter-spacing: -0.008em;
+      color: var(--on-ink);
+      margin-bottom: var(--s4);
       text-wrap: balance;
     }
     .fee-num {
       display: flex;
       align-items: baseline;
-      gap: 14px;
-      font-family: var(--serif);
-      font-weight: 500;
-      font-size: clamp(4.5rem, 3rem + 5vw, 7.5rem);
+      gap: var(--s2);
+      font-weight: 400;
+      font-size: clamp(5rem, 3.4rem + 5vw, 8rem);
       letter-spacing: -0.02em;
       line-height: 0.9;
-      color: var(--canvas);
-      font-variant-numeric: lining-nums;
+      color: var(--on-ink);
+      font-variant-numeric: lining-nums tabular-nums;
     }
     .fee-per {
       font-family: var(--sans);
-      font-size: 18px;
+      font-size: 19px;
       font-weight: 500;
       letter-spacing: 0;
-      color: rgba(245,237,226,0.72);
+      color: var(--on-ink-2);
+      white-space: nowrap;
     }
     .fee-note {
       font-size: var(--fs-lead);
       line-height: 1.6;
-      color: rgba(245,237,226,0.82);
-      max-width: 52ch;
+      letter-spacing: 0;
+      color: #D8D0C5;
+      max-width: 50ch;
+      padding-left: var(--s4);
+      border-left: 1px solid var(--on-ink-rule);
     }
 
     /* ── footer ──────────────────────────────────────── */
     footer { position: relative; z-index: 1; }
-    footer .wrap { padding-top: 56px; padding-bottom: 48px; }
+    footer .wrap { padding-top: var(--s8); padding-bottom: var(--s6); }
     .footer-top {
       display: flex;
       align-items: baseline;
       justify-content: space-between;
-      gap: 16px 32px;
+      gap: var(--s2) var(--s4);
       flex-wrap: wrap;
-      padding-bottom: 28px;
-      margin-bottom: 28px;
+      padding-bottom: var(--s3);
+      margin-bottom: var(--s4);
       border-bottom: 1px solid var(--rule);
     }
-    .footer-brand { font-weight: 700; font-size: 17px; letter-spacing: -0.015em; color: var(--ink); display: inline-flex; align-items: center; }
+    .footer-brand { font-weight: 700; font-size: 17px; letter-spacing: -0.025em; color: var(--ink); display: inline-flex; align-items: center; }
     .footer-dot { width: 5px; height: 5px; border-radius: 50%; background: var(--accent); margin-left: 2px; margin-top: 6px; flex-shrink: 0; }
-    .footer-meta { font-size: var(--fs-small); line-height: 1.5; color: var(--ink-3); }
+    .footer-meta { font-size: var(--fs-small); line-height: 1.5; color: var(--text-3); }
 
-    .legal-note { font-size: 15px; line-height: 1.6; color: var(--ink-2); }
-    .legal-note p { max-width: 75ch; margin: 0 0 12px; }
-    .legal-note a {
-      color: inherit;
-      text-decoration: underline;
-      text-decoration-color: var(--rule-2);
-      text-underline-offset: 3px;
-    }
-    .legal-note a:hover { color: var(--accent); }
-    .legal-note .legal-small { font-size: 13px; color: var(--ink-3); margin-top: 20px; }
+    .legal-note { font-size: 16px; line-height: 1.6; color: var(--text-2); }
+    .legal-note p { max-width: 72ch; margin: 0 0 var(--s2); }
+    .legal-note .legal-small { font-size: var(--fs-micro); color: var(--text-3); margin-top: var(--s3); margin-bottom: 0; }
 
     /* ── privacy banner ──────────────────────────────── */
     .privacy-banner {
       position: fixed;
-      bottom: 20px;
-      left: 20px;
-      max-width: 520px;
+      bottom: var(--s3);
+      left: var(--s3);
+      max-width: 528px;
       background: var(--ink);
-      color: var(--canvas);
-      padding: 14px 14px 14px 18px;
-      border-radius: 10px;
+      color: var(--on-ink);
+      padding: var(--s2) var(--s2) var(--s2) var(--s3);
+      border-radius: 12px;
       display: none;
       flex-direction: row;
       align-items: center;
-      gap: 16px;
+      gap: var(--s2);
       z-index: 500;
-      box-shadow: 0 24px 48px -16px rgba(26,20,16,0.45);
+      box-shadow: 0 24px 48px -16px rgba(28,24,20,0.45);
       transform: translateY(20px);
       opacity: 0;
       transition: transform 0.5s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.5s ease;
     }
     .privacy-banner.show { display: flex; transform: translateY(0); opacity: 1; }
     .privacy-banner-label { display: none; }
-    .privacy-banner-text { font-size: 14px; line-height: 1.5; color: rgba(245,237,226,0.86); flex: 1; }
-    .privacy-banner-text a { color: var(--canvas); text-decoration: underline; text-decoration-color: rgba(245,237,226,0.45); text-underline-offset: 2px; }
-    .privacy-banner-text a:hover { text-decoration-color: currentColor; }
+    .privacy-banner-text { font-size: var(--fs-small); line-height: 1.5; color: #DDD5CA; flex: 1; text-wrap: pretty; }
+    .privacy-banner-text a { color: var(--on-ink); }
+    .privacy-banner-text a:hover { color: var(--on-ink); }
     .privacy-banner-actions { display: flex; justify-content: flex-end; flex-shrink: 0; }
     .privacy-banner-btn {
       font-family: var(--sans);
-      font-size: 15px;
+      font-size: 16px;
       font-weight: 600;
       color: var(--ink);
-      background: var(--canvas);
+      background: var(--on-ink);
       border: none;
-      border-radius: 6px;
+      border-radius: 8px;
       height: 44px;
-      padding: 0 18px;
+      padding: 0 var(--s3);
       cursor: pointer;
       transition: background 0.2s;
     }
-    .privacy-banner-btn:hover { background: #fff; }
+    .privacy-banner-btn:hover { background: #FFFFFF; }
+    .privacy-banner-btn:focus-visible { outline: 2px solid var(--on-ink); outline-offset: 3px; }
 
     /* ── responsive ──────────────────────────────────── */
     @media (max-width: 1100px) {
-      .product-grid { grid-template-columns: minmax(0, 1fr); gap: 40px; }
-      .product-grid .h2 { max-width: 22ch; }
+      :root { --gutter: 40px; --section-y: var(--s12); }
+      .product-grid, .demo-head { grid-template-columns: minmax(0, 1fr); gap: var(--s5); }
+      .product-grid .h2 { max-width: 20ch; }
+      .demo-head { gap: var(--s3); }
       .demo-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-      .safe-section .wrap { gap: 56px 56px; }
+      .safe-section .wrap { gap: var(--s6) var(--s8); }
     }
 
     @media (max-width: 900px) {
-      :root { --gutter: 20px; }
+      :root { --gutter: 20px; --section-y: var(--s10); }
 
       nav .wrap { height: 64px; }
       .nav-link { display: none; }
-      .btn-sm { height: 44px; padding: 0 16px; font-size: 15px; }
 
-      .hero .wrap { grid-template-columns: minmax(0, 1fr); padding-top: 112px; padding-bottom: 72px; gap: 56px; min-height: 0; }
+      .hero .wrap { grid-template-columns: minmax(0, 1fr); padding-top: calc(64px + var(--s5)); padding-bottom: var(--s8); gap: var(--s6); }
       .hero-left, .hero-right { min-width: 0; max-width: 100%; }
-      .hero-headline { margin-bottom: 20px; }
-      .hero-desc { margin-bottom: 36px; }
+      .hero-desc { margin-bottom: var(--s5); }
       .btn { padding: 0 20px; }
-      .hero-right { height: 420px; }
+      .hero-right { height: 424px; }
       .phones-group { --qp-scale: 0.43; }
-      .phone-mock.p1 { left: 50%; right: auto; bottom: 22px; transform: translateX(calc(-100% + 14px)) rotate(-4deg); }
-      .phone-mock.p3 { left: 50%; right: auto; bottom: 0; transform: translateX(-14px) rotate(4deg); }
-      .mock-caption { margin-top: 22px; }
+      .phone-mock.p1 { left: 50%; right: auto; bottom: 24px; transform: translateX(calc(-100% + 16px)) rotate(-4deg); }
+      .phone-mock.p3 { left: 50%; right: auto; bottom: 0; transform: translateX(-16px) rotate(4deg); }
+      .mock-caption { margin-top: var(--s3); }
 
-      .section > .wrap, .hero + .section > .wrap { padding-top: 72px; padding-bottom: 72px; }
-      .hero + .section > .wrap { padding-top: 40px; }
-      .features { grid-template-columns: minmax(0, 1fr); gap: 32px; }
+      .hero + .section > .wrap { padding-top: var(--s5); }
+      .features { grid-template-columns: minmax(0, 1fr); gap: var(--s4); }
 
-      .demo-head { margin-bottom: 40px; }
-      .demo-grid { grid-template-columns: minmax(0, 1fr); gap: 48px; }
-      .demo-art { margin-bottom: 20px; }
-      .demo-foot { grid-template-columns: minmax(0, 1fr); margin-top: 48px; }
+      .demo-head { margin-bottom: var(--s5); }
+      .demo-grid { grid-template-columns: minmax(0, 1fr); gap: var(--s6); }
+      .demo-foot { grid-template-columns: minmax(0, 1fr); margin-top: var(--s6); }
       .demo-more { justify-self: start; text-align: left; }
 
-      .safe-section .wrap { grid-template-columns: minmax(0, 1fr); gap: 48px; padding-top: 72px; padding-bottom: 72px; }
-      .safe-head .lead { margin-bottom: 32px; }
+      .safe-section .wrap { grid-template-columns: minmax(0, 1fr); gap: var(--s6); }
+      .safe-head .lead { margin-bottom: var(--s4); }
 
-      .fee-section .wrap { grid-template-columns: minmax(0, 1fr); gap: 40px; padding-top: 72px; padding-bottom: 72px; }
+      .fee-section .wrap { grid-template-columns: minmax(0, 1fr); gap: var(--s5); padding-top: var(--s10); padding-bottom: var(--s10); }
+      .fee-title { margin-bottom: var(--s3); }
+      .fee-note { padding-left: 0; border-left: 0; padding-top: var(--s4); border-top: 1px solid var(--on-ink-rule); }
 
-      footer .wrap { padding-top: 40px; padding-bottom: 32px; }
-      .legal-note { font-size: 14.5px; }
+      footer .wrap { padding-top: var(--s6); padding-bottom: var(--s5); }
+      .legal-note { font-size: 15px; }
 
-      .privacy-banner { left: 0; right: 0; bottom: 0; max-width: none; border-radius: 0; padding: 12px 12px 12px 20px; gap: 14px; box-shadow: 0 -8px 24px -12px rgba(26,20,16,0.4); }
-      .privacy-banner-text { font-size: 13px; line-height: 1.45; }
+      .privacy-banner { left: 0; right: 0; bottom: 0; max-width: none; border-radius: 0; padding: 12px 12px 12px 20px; gap: var(--s2); box-shadow: 0 -8px 24px -12px rgba(28,24,20,0.4); }
+      .privacy-banner-text { font-size: 14px; line-height: 1.45; }
     }
   </style>
 </head>
@@ -749,9 +805,9 @@
 <section class="hero" id="waitlist">
   <div class="wrap">
     <div class="hero-left">
-      <h1 class="display hero-headline reveal" style="animation-delay:0.05s">Business payments,<br> built for UK&nbsp;Ltds and&nbsp;LLPs.</h1>
+      <h1 class="display hero-headline reveal" style="animation-delay:0.05s">Business&nbsp;payments for UK&nbsp;Ltds and&nbsp;LLPs.</h1>
       <p class="hero-desc reveal" style="animation-delay:0.15s">
-        A GBP e&#8209;money payment account for UK limited companies and LLPs. Faster Payments, scheduled payroll, batch supplier payments and tax-ready exports. No cards.
+        A GBP e&#8209;money payment account for UK limited companies and LLPs. Faster Payments, scheduled payroll, batch supplier payments and tax-ready exports.&nbsp;No&nbsp;cards.
       </p>
       <div class="hero-form-col reveal" style="animation-delay:0.25s">
         <label class="form-label" for="hero-email">Coming 2027. Join the waiting list.</label>
@@ -759,8 +815,8 @@
           <input type="email" class="email-input" placeholder="you@company.co.uk" id="hero-email" autocomplete="email">
           <button class="btn email-btn" onclick="submitForm('hero')">Notify me</button>
         </div>
-        <div class="form-success" id="hero-success" role="status">You're on the waiting list — we'll email you when Q Payments launches.</div>
-        <p class="form-consent">We will only use your email address to tell you when Q Payments launches. See our <a href="/privacy.html">privacy notice</a>.</p>
+        <div class="form-success" id="hero-success" role="status">You’re on the waiting list — we’ll email you when Q&nbsp;Payments launches.</div>
+        <p class="form-consent">We will only use your email address to tell you when Q&nbsp;Payments launches. See our <a href="/privacy.html">privacy&nbsp;notice</a>.</p>
       </div>
     </div>
 
@@ -775,21 +831,21 @@
           </span></div>
           <div class="scr" style="padding-top:56px;padding-bottom:110px;position:relative;">
             <div style="display:flex;align-items:center;padding:6px 16px 16px;">
-              <button style="width:36px;height:36px;border-radius:999px;background:var(--qcream);border:1px solid var(--qbd);display:grid;place-items:center;"><svg width="12" height="20" viewBox="0 0 12 20"><path d="M10 2L2 10l8 8" stroke="#1A1410" stroke-width="2.4" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+              <button style="width:36px;height:36px;border-radius:999px;background:var(--qcream);border:1px solid var(--qbd);display:grid;place-items:center;"><svg width="12" height="20" viewBox="0 0 12 20"><path d="M10 2L2 10l8 8" stroke="#1C1814" stroke-width="2.4" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
               <span style="flex:1;text-align:center;font:600 16px/1 var(--qf);color:var(--qink);">Payroll</span>
-              <button style="width:36px;height:36px;border-radius:999px;background:var(--qcream);border:1px solid var(--qbd);display:grid;place-items:center;"><svg width="14" height="14" viewBox="0 0 18 18" fill="none" stroke="#5C4F42" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="8" cy="8" r="5"/><path d="M12 12l4 4"/></svg></button>
+              <button style="width:36px;height:36px;border-radius:999px;background:var(--qcream);border:1px solid var(--qbd);display:grid;place-items:center;"><svg width="14" height="14" viewBox="0 0 18 18" fill="none" stroke="#4A423A" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="8" cy="8" r="5"/><path d="M12 12l4 4"/></svg></button>
             </div>
             <div style="padding:4px 22px 20px;">
-              <div style="display:inline-flex;align-items:center;gap:8px;margin-bottom:12px;"><span class="pill ac">Scheduled</span><span style="font:600 11px/1 var(--qf);color:var(--qink3);letter-spacing:.02em;">Runs in 4 days</span></div>
+              <div style="display:inline-flex;align-items:center;gap:8px;margin-bottom:12px;"><span class="pill ac">Scheduled</span><span style="font:600 11px/1 var(--qf);color:var(--qink3);letter-spacing:.02em;">Runs in 4&nbsp;days</span></div>
               <div style="font:700 30px/1.1 var(--qf);letter-spacing:-.02em;color:var(--qink);">May payroll</div>
               <div style="font:500 12.5px/1.45 var(--qf);color:var(--qink2);margin-top:6px;">8 employees · Friday 31 May · 14:00</div>
             </div>
-            <div style="margin:0 16px 20px;border-radius:22px;background:#fff;border:1px solid var(--qbd);padding:20px 22px 18px;position:relative;overflow:hidden;box-shadow:0 8px 20px -10px rgba(26,20,16,.08);">
+            <div style="margin:0 16px 20px;border-radius:22px;background:#fff;border:1px solid var(--qbd);padding:20px 22px 18px;position:relative;overflow:hidden;box-shadow:0 8px 20px -10px rgba(28,24,20,.08);">
             
               <div style="display:flex;align-items:center;gap:6px;position:relative;"><span style="font:500 13px/1 var(--qf);color:var(--qink2);">Total run</span></div>
               <div style="margin-top:10px;display:flex;align-items:baseline;position:relative;"><span style="font:600 20px/1 var(--qf);color:var(--qink2);margin-right:2px;">£</span><span style="font:700 38px/1 var(--qf);letter-spacing:-.025em;color:var(--qink);font-variant-numeric:tabular-nums;">32,140</span><span style="font:700 20px/1 var(--qf);color:var(--qink3);margin-left:1px;">.30</span></div>
               <div style="position:relative;margin-top:18px;">
-                <div style="display:flex;height:10px;border-radius:999px;overflow:hidden;gap:3px;background:rgba(26,20,16,.04);padding:1px;"><div style="flex:78;background:var(--qink);border-radius:999px;"></div><div style="flex:14;background:var(--qac);border-radius:999px;"></div><div style="flex:8;background:var(--qink3);border-radius:999px;"></div></div>
+                <div style="display:flex;height:10px;border-radius:999px;overflow:hidden;gap:3px;background:rgba(28,24,20,.04);padding:1px;"><div style="flex:78;background:var(--qink);border-radius:999px;"></div><div style="flex:14;background:var(--qac);border-radius:999px;"></div><div style="flex:8;background:var(--qink3);border-radius:999px;"></div></div>
                 <div style="display:flex;justify-content:space-between;margin-top:14px;">
                   <div><div style="display:flex;align-items:center;gap:5px;"><span style="width:7px;height:7px;border-radius:999px;background:var(--qink);"></span><span style="font:500 11.5px/1 var(--qf);color:var(--qink2);">Net pay</span></div><div style="font:700 14px/1.2 var(--qf);color:var(--qink);margin-top:6px;letter-spacing:-.005em;font-variant-numeric:tabular-nums;">£25,069</div></div>
                   <div><div style="display:flex;align-items:center;gap:5px;"><span style="width:7px;height:7px;border-radius:999px;background:var(--qac);"></span><span style="font:500 11.5px/1 var(--qf);color:var(--qink2);">HMRC</span></div><div style="font:700 14px/1.2 var(--qf);color:var(--qink);margin-top:6px;letter-spacing:-.005em;font-variant-numeric:tabular-nums;">£4,500</div></div>
@@ -799,9 +855,9 @@
             </div>
             <div style="padding:0 22px 10px;"><span style="font:700 13px/1 var(--qf);color:var(--qink);">Pay cycle</span></div>
             <div style="margin:0 22px 22px;"><div style="display:flex;align-items:center;justify-content:space-between;">
-              <div style="display:flex;flex-direction:column;align-items:center;gap:6px;"><span style="width:14px;height:14px;border-radius:999px;background:var(--qink);display:grid;place-items:center;"><svg width="8" height="8" viewBox="0 0 14 14" fill="none" stroke="#FBF4EA" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7l3 3 5-6"/></svg></span><span style="font:600 10px/1 var(--qf);color:var(--qink3);letter-spacing:.04em;">Mar</span></div>
+              <div style="display:flex;flex-direction:column;align-items:center;gap:6px;"><span style="width:14px;height:14px;border-radius:999px;background:var(--qink);display:grid;place-items:center;"><svg width="8" height="8" viewBox="0 0 14 14" fill="none" stroke="#FCFAF6" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7l3 3 5-6"/></svg></span><span style="font:600 10px/1 var(--qf);color:var(--qink3);letter-spacing:.04em;">Mar</span></div>
               <div style="flex:1;height:1.5px;background:var(--qink);margin:0 4px 16px;"></div>
-              <div style="display:flex;flex-direction:column;align-items:center;gap:6px;"><span style="width:14px;height:14px;border-radius:999px;background:var(--qink);display:grid;place-items:center;"><svg width="8" height="8" viewBox="0 0 14 14" fill="none" stroke="#FBF4EA" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7l3 3 5-6"/></svg></span><span style="font:600 10px/1 var(--qf);color:var(--qink3);letter-spacing:.04em;">Apr</span></div>
+              <div style="display:flex;flex-direction:column;align-items:center;gap:6px;"><span style="width:14px;height:14px;border-radius:999px;background:var(--qink);display:grid;place-items:center;"><svg width="8" height="8" viewBox="0 0 14 14" fill="none" stroke="#FCFAF6" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7l3 3 5-6"/></svg></span><span style="font:600 10px/1 var(--qf);color:var(--qink3);letter-spacing:.04em;">Apr</span></div>
               <div style="flex:1;height:1.5px;background:var(--qbds);opacity:.6;margin:0 4px 16px;"></div>
               <div style="display:flex;flex-direction:column;align-items:center;gap:6px;"><span style="width:22px;height:22px;border-radius:999px;background:var(--qac);border:1.5px solid var(--qac);display:grid;place-items:center;"><span style="width:6px;height:6px;border-radius:999px;background:var(--qcream);"></span></span><span style="font:600 10px/1 var(--qf);color:var(--qink);letter-spacing:.04em;">May</span></div>
               <div style="flex:1;height:1.5px;background:var(--qbds);opacity:.6;margin:0 4px 16px;"></div>
@@ -811,15 +867,15 @@
             </div></div>
             <div style="padding:0 22px 10px;display:flex;align-items:center;justify-content:space-between;"><span style="font:700 14px/1 var(--qf);color:var(--qink);letter-spacing:-.01em;">Employees · 8</span><span style="font:600 12px/1 var(--qf);color:var(--qac);">+ Add</span></div>
             <div style="margin:0 16px;background:var(--qsurf);border:1px solid var(--qbd);border-radius:16px;overflow:hidden;">
-              <div style="display:flex;align-items:center;gap:12px;padding:12px 14px;"><span class="av" style="width:34px;height:34px;background:#F0D8C7;color:#8C4E2F;font-size:12px;">JL</span><div style="flex:1;min-width:0;"><div style="font:700 13px/1.2 var(--qf);color:var(--qink);letter-spacing:-.005em;">Jamie Lo</div><div style="font:500 11.5px/1.3 var(--qf);color:var(--qink3);margin-top:3px;">Senior Product Designer</div></div><div style="font:700 13.5px/1.2 var(--qm);color:var(--qink);letter-spacing:-.005em;">£4,560.30</div></div>
-              <div style="display:flex;align-items:center;gap:12px;padding:12px 14px;border-top:1px solid var(--qbd);"><span class="av" style="width:34px;height:34px;background:#D9E2D2;color:#3E5C3D;font-size:12px;">PS</span><div style="flex:1;min-width:0;"><div style="font:700 13px/1.2 var(--qf);color:var(--qink);letter-spacing:-.005em;">Priya Shah</div><div style="font:500 11.5px/1.3 var(--qf);color:var(--qink3);margin-top:3px;">Engineering Lead</div></div><div style="font:700 13.5px/1.2 var(--qm);color:var(--qink);letter-spacing:-.005em;">£5,820.10</div></div>
-              <div style="display:flex;align-items:center;gap:12px;padding:12px 14px;border-top:1px solid var(--qbd);"><span class="av" style="width:34px;height:34px;background:#EFE0CB;color:#5C4F42;font-size:12px;">TB</span><div style="flex:1;min-width:0;"><div style="font:700 13px/1.2 var(--qf);color:var(--qink);letter-spacing:-.005em;">Theo Brennan</div><div style="font:500 11.5px/1.3 var(--qf);color:var(--qink3);margin-top:3px;">Account Manager</div></div><div style="font:700 13.5px/1.2 var(--qm);color:var(--qink);letter-spacing:-.005em;">£3,140.05</div></div>
+              <div style="display:flex;align-items:center;gap:12px;padding:12px 14px;"><span class="av" style="width:34px;height:34px;font-size:12px;">JL</span><div style="flex:1;min-width:0;"><div style="font:700 13px/1.2 var(--qf);color:var(--qink);letter-spacing:-.005em;">Jamie Lo</div><div style="font:500 11.5px/1.3 var(--qf);color:var(--qink3);margin-top:3px;">Senior Product Designer</div></div><div style="font:700 13.5px/1.2 var(--qm);color:var(--qink);letter-spacing:-.005em;">£4,560.30</div></div>
+              <div style="display:flex;align-items:center;gap:12px;padding:12px 14px;border-top:1px solid var(--qbd);"><span class="av" style="width:34px;height:34px;font-size:12px;">PS</span><div style="flex:1;min-width:0;"><div style="font:700 13px/1.2 var(--qf);color:var(--qink);letter-spacing:-.005em;">Priya Shah</div><div style="font:500 11.5px/1.3 var(--qf);color:var(--qink3);margin-top:3px;">Engineering Lead</div></div><div style="font:700 13.5px/1.2 var(--qm);color:var(--qink);letter-spacing:-.005em;">£5,820.10</div></div>
+              <div style="display:flex;align-items:center;gap:12px;padding:12px 14px;border-top:1px solid var(--qbd);"><span class="av" style="width:34px;height:34px;font-size:12px;">TB</span><div style="flex:1;min-width:0;"><div style="font:700 13px/1.2 var(--qf);color:var(--qink);letter-spacing:-.005em;">Theo Brennan</div><div style="font:500 11.5px/1.3 var(--qf);color:var(--qink3);margin-top:3px;">Account Manager</div></div><div style="font:700 13.5px/1.2 var(--qm);color:var(--qink);letter-spacing:-.005em;">£3,140.05</div></div>
               <div style="padding:10px 14px;border-top:1px solid var(--qbd);font:600 12px/1.3 var(--qf);color:var(--qink3);text-align:center;">+ 5 more</div>
             </div>
-            <div style="position:absolute;left:0;right:0;bottom:0;padding:14px 16px 30px;background:linear-gradient(to top,#F5EDE2 60%,rgba(245,237,226,0));">
+            <div style="position:absolute;left:0;right:0;bottom:0;padding:14px 16px 30px;background:linear-gradient(to top,#F5F1EA 60%,rgba(245,241,234,0));">
               <div style="display:flex;align-items:center;gap:10px;">
                 <button style="height:52px;padding:0 18px;border-radius:14px;background:var(--qcream);border:1.5px solid var(--qbd);font:700 13.5px/1 var(--qf);color:var(--qink);">Edit</button>
-                <button style="flex:1;height:52px;border-radius:14px;background:var(--qink);color:var(--qcream);display:flex;align-items:center;justify-content:center;gap:8px;font:700 14.5px/1 var(--qf);letter-spacing:-.005em;border:none;">Approve &amp; schedule <svg width="13" height="13" viewBox="0 0 16 16" fill="none" stroke="#FBF4EA" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8h10M9 4l4 4-4 4"/></svg></button>
+                <button style="flex:1;height:52px;border-radius:14px;background:var(--qink);color:var(--qcream);display:flex;align-items:center;justify-content:center;gap:8px;font:700 14.5px/1 var(--qf);letter-spacing:-.005em;border:none;">Approve &amp; schedule <svg width="13" height="13" viewBox="0 0 16 16" fill="none" stroke="#FCFAF6" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8h10M9 4l4 4-4 4"/></svg></button>
               </div>
             </div>
           </div>
@@ -834,41 +890,41 @@
           </span></div>
           <div class="scr" style="padding-top:56px;padding-bottom:100px;position:relative;">
             <div style="display:flex;align-items:center;padding:8px 22px 18px;">
-              <span class="av" style="width:36px;height:36px;background:#F0D8C7;color:#8C4E2F;font-size:13px;">JO</span>
+              <span class="av" style="width:36px;height:36px;font-size:13px;">JO</span>
               <div style="margin-left:12px;flex:1;"><div style="font:500 11px/1 var(--qf);color:var(--qink3);letter-spacing:.04em;">Good morning</div><div style="font:700 15px/1.2 var(--qf);color:var(--qink);letter-spacing:-.012em;margin-top:4px;">John · Orca Design Limited</div></div>
-              <button style="width:38px;height:38px;border-radius:999px;background:var(--qcream);border:1px solid var(--qbd);position:relative;display:grid;place-items:center;"><svg width="16" height="16" viewBox="0 0 18 18" fill="none" stroke="#1A1410" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 13h12l-2-3V7a4 4 0 00-8 0v3l-2 3zM7 16a2 2 0 004 0"/></svg><span style="position:absolute;top:8px;right:9px;width:8px;height:8px;border-radius:999px;background:var(--qac);border:1.5px solid var(--qcream);"></span></button>
+              <button style="width:38px;height:38px;border-radius:999px;background:var(--qcream);border:1px solid var(--qbd);position:relative;display:grid;place-items:center;"><svg width="16" height="16" viewBox="0 0 18 18" fill="none" stroke="#1C1814" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 13h12l-2-3V7a4 4 0 00-8 0v3l-2 3zM7 16a2 2 0 004 0"/></svg><span style="position:absolute;top:8px;right:9px;width:8px;height:8px;border-radius:999px;background:var(--qac);border:1.5px solid var(--qcream);"></span></button>
             </div>
-            <div style="margin:0 16px 18px;border-radius:26px;background:linear-gradient(155deg,#2A201A 0%,#1A1410 50%,#100B07 100%);color:var(--qcream);padding:24px 24px 20px;position:relative;overflow:hidden;box-shadow:0 20px 36px -18px rgba(26,20,16,.45),0 1px 0 rgba(251,244,234,.04) inset;">
+            <div style="margin:0 16px 18px;border-radius:26px;background:linear-gradient(160deg,#2A241E 0%,#1C1814 60%);color:var(--qcream);padding:24px 24px 20px;position:relative;overflow:hidden;box-shadow:0 20px 36px -18px rgba(28,24,20,.45);">
             
             
-              <div style="display:flex;align-items:center;gap:8px;position:relative;"><span style="display:inline-flex;align-items:center;gap:6px;font:500 13px/1 var(--qf);color:rgba(251,244,234,.78);">Payment account</span><span style="flex:1;"></span><span style="font:500 13px/1 var(--qm);color:var(--qcream);opacity:.62;letter-spacing:.02em;">•••• 4421</span></div>
-              <div style="margin-top:18px;display:flex;align-items:baseline;position:relative;"><span style="font:600 22px/1 var(--qf);color:rgba(251,244,234,.7);margin-right:2px;">£</span><span style="font:700 42px/1 var(--qf);letter-spacing:-.025em;color:var(--qcream);font-variant-numeric:tabular-nums;">74,820</span><span style="font:700 22px/1 var(--qf);color:rgba(251,244,234,.5);margin-left:1px;">.16</span></div>
-              <div style="margin-top:16px;position:relative;"><svg width="310" height="44" style="display:block;"><path d="M0.0,42.0 L15.5,39.8 L31.0,40.9 L46.5,37.6 L62.0,38.7 L77.5,35.3 L93.0,33.1 L108.5,34.2 L124.0,30.9 L139.5,32.0 L155.0,26.4 L170.5,23.1 L186.0,25.3 L201.5,19.8 L217.0,15.3 L232.5,16.4 L248.0,12.0 L263.5,8.7 L279.0,5.3 L294.5,7.6 L310.0,2.0 L310,44 L0,44 Z" fill="rgba(230,107,61,.22)"/><path d="M0.0,42.0 L15.5,39.8 L31.0,40.9 L46.5,37.6 L62.0,38.7 L77.5,35.3 L93.0,33.1 L108.5,34.2 L124.0,30.9 L139.5,32.0 L155.0,26.4 L170.5,23.1 L186.0,25.3 L201.5,19.8 L217.0,15.3 L232.5,16.4 L248.0,12.0 L263.5,8.7 L279.0,5.3 L294.5,7.6 L310.0,2.0" stroke="#E66B3D" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/><circle cx="310" cy="2" r="3" fill="#E66B3D"/></svg></div>
-              <div style="display:flex;align-items:center;justify-content:space-between;margin-top:12px;position:relative;"><span style="display:inline-flex;align-items:center;gap:6px;"><span style="display:inline-flex;align-items:center;gap:4px;padding:5px 8px;border-radius:999px;background:rgba(160,215,182,.18);color:#B6E0C5;font:700 11px/1 var(--qf);"><svg width="10" height="10" viewBox="0 0 12 12" fill="none" stroke="#B6E0C5" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9l6-6M3 3h6v6"/></svg>12.4%</span><span style="font:600 11.5px/1 var(--qf);color:rgba(251,244,234,.55);">vs. last 30 days</span></span><span style="font:500 11px/1 var(--qf);color:rgba(251,244,234,.5);">Inflow £24,310</span></div>
+              <div style="display:flex;align-items:center;gap:8px;position:relative;"><span style="display:inline-flex;align-items:center;gap:6px;font:500 13px/1 var(--qf);color:rgba(252,250,246,.78);">Payment account</span><span style="flex:1;"></span><span style="font:500 13px/1 var(--qm);color:var(--qcream);opacity:.62;letter-spacing:.02em;">•••• 4421</span></div>
+              <div style="margin-top:18px;display:flex;align-items:baseline;position:relative;"><span style="font:600 22px/1 var(--qf);color:rgba(252,250,246,.7);margin-right:2px;">£</span><span style="font:700 42px/1 var(--qf);letter-spacing:-.025em;color:var(--qcream);font-variant-numeric:tabular-nums;">74,820</span><span style="font:700 22px/1 var(--qf);color:rgba(252,250,246,.5);margin-left:1px;">.16</span></div>
+              <div style="margin-top:16px;position:relative;"><svg width="310" height="44" style="display:block;"><path d="M0.0,42.0 L15.5,39.8 L31.0,40.9 L46.5,37.6 L62.0,38.7 L77.5,35.3 L93.0,33.1 L108.5,34.2 L124.0,30.9 L139.5,32.0 L155.0,26.4 L170.5,23.1 L186.0,25.3 L201.5,19.8 L217.0,15.3 L232.5,16.4 L248.0,12.0 L263.5,8.7 L279.0,5.3 L294.5,7.6 L310.0,2.0 L310,44 L0,44 Z" fill="rgba(184,74,31,.28)"/><path d="M0.0,42.0 L15.5,39.8 L31.0,40.9 L46.5,37.6 L62.0,38.7 L77.5,35.3 L93.0,33.1 L108.5,34.2 L124.0,30.9 L139.5,32.0 L155.0,26.4 L170.5,23.1 L186.0,25.3 L201.5,19.8 L217.0,15.3 L232.5,16.4 L248.0,12.0 L263.5,8.7 L279.0,5.3 L294.5,7.6 L310.0,2.0" stroke="#B84A1F" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/><circle cx="310" cy="2" r="3" fill="#B84A1F"/></svg></div>
+              <div style="display:flex;align-items:center;justify-content:space-between;margin-top:12px;position:relative;"><span style="display:inline-flex;align-items:center;gap:6px;"><span style="display:inline-flex;align-items:center;gap:4px;padding:5px 8px;border-radius:999px;background:rgba(223,233,225,.12);color:#C9DCCD;font:700 11px/1 var(--qf);"><svg width="10" height="10" viewBox="0 0 12 12" fill="none" stroke="#C9DCCD" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9l6-6M3 3h6v6"/></svg>12.4%</span><span style="font:600 11.5px/1 var(--qf);color:rgba(252,250,246,.55);">vs. last 30&nbsp;days</span></span><span style="font:500 11px/1 var(--qf);color:rgba(252,250,246,.5);">Inflow £24,310</span></div>
             </div>
             <div style="margin:0 16px 22px;display:grid;grid-template-columns:repeat(4,1fr);gap:8px;">
-              <div style="display:flex;flex-direction:column;align-items:center;gap:7px;padding:12px 4px;"><span style="width:44px;height:44px;border-radius:14px;background:var(--qcream);border:1px solid var(--qbd);display:grid;place-items:center;"><svg width="19" height="19" viewBox="0 0 18 18" fill="none" stroke="#1A1410" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M16 2L8 10M16 2l-6 14-2-6-6-2 14-6z"/></svg></span><span style="font:600 11px/1 var(--qf);color:var(--qink2);">Pay</span></div>
-              <div style="display:flex;flex-direction:column;align-items:center;gap:7px;padding:12px 4px;"><span style="width:44px;height:44px;border-radius:14px;background:var(--qcream);border:1px solid var(--qbd);display:grid;place-items:center;"><svg width="19" height="19" viewBox="0 0 18 18" fill="none" stroke="#1A1410" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="6" cy="6" r="3"/><circle cx="13" cy="7" r="2.4"/><path d="M1 16c0-3 2.4-5 5-5s5 2 5 5M11 16c0-2 1.6-4 4-4s2 1 2 2"/></svg></span><span style="font:600 11px/1 var(--qf);color:var(--qink2);">Payroll</span></div>
-              <div style="display:flex;flex-direction:column;align-items:center;gap:7px;padding:12px 4px;"><span style="width:44px;height:44px;border-radius:14px;background:var(--qcream);border:1px solid var(--qbd);display:grid;place-items:center;"><svg width="19" height="19" viewBox="0 0 18 18" fill="none" stroke="#1A1410" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M9 1L1 5l8 4 8-4-8-4z"/><path d="M1 9l8 4 8-4M1 13l8 4 8-4"/></svg></span><span style="font:600 11px/1 var(--qf);color:var(--qink2);">Batch</span></div>
-              <div style="display:flex;flex-direction:column;align-items:center;gap:7px;padding:12px 4px;"><span style="width:44px;height:44px;border-radius:14px;background:var(--qcream);border:1px solid var(--qbd);display:grid;place-items:center;"><svg width="19" height="19" viewBox="0 0 18 18" fill="none" stroke="#1A1410" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 1h7l4 4v12H4z"/><path d="M11 1v4h4M7 9h4M7 12h4"/></svg></span><span style="font:600 11px/1 var(--qf);color:var(--qink2);">Export</span></div>
+              <div style="display:flex;flex-direction:column;align-items:center;gap:7px;padding:12px 4px;"><span style="width:44px;height:44px;border-radius:14px;background:var(--qcream);border:1px solid var(--qbd);display:grid;place-items:center;"><svg width="19" height="19" viewBox="0 0 18 18" fill="none" stroke="#1C1814" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M16 2L8 10M16 2l-6 14-2-6-6-2 14-6z"/></svg></span><span style="font:600 11px/1 var(--qf);color:var(--qink2);">Pay</span></div>
+              <div style="display:flex;flex-direction:column;align-items:center;gap:7px;padding:12px 4px;"><span style="width:44px;height:44px;border-radius:14px;background:var(--qcream);border:1px solid var(--qbd);display:grid;place-items:center;"><svg width="19" height="19" viewBox="0 0 18 18" fill="none" stroke="#1C1814" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="6" cy="6" r="3"/><circle cx="13" cy="7" r="2.4"/><path d="M1 16c0-3 2.4-5 5-5s5 2 5 5M11 16c0-2 1.6-4 4-4s2 1 2 2"/></svg></span><span style="font:600 11px/1 var(--qf);color:var(--qink2);">Payroll</span></div>
+              <div style="display:flex;flex-direction:column;align-items:center;gap:7px;padding:12px 4px;"><span style="width:44px;height:44px;border-radius:14px;background:var(--qcream);border:1px solid var(--qbd);display:grid;place-items:center;"><svg width="19" height="19" viewBox="0 0 18 18" fill="none" stroke="#1C1814" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M9 1L1 5l8 4 8-4-8-4z"/><path d="M1 9l8 4 8-4M1 13l8 4 8-4"/></svg></span><span style="font:600 11px/1 var(--qf);color:var(--qink2);">Batch</span></div>
+              <div style="display:flex;flex-direction:column;align-items:center;gap:7px;padding:12px 4px;"><span style="width:44px;height:44px;border-radius:14px;background:var(--qcream);border:1px solid var(--qbd);display:grid;place-items:center;"><svg width="19" height="19" viewBox="0 0 18 18" fill="none" stroke="#1C1814" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 1h7l4 4v12H4z"/><path d="M11 1v4h4M7 9h4M7 12h4"/></svg></span><span style="font:600 11px/1 var(--qf);color:var(--qink2);">Export</span></div>
             </div>
             <div style="display:flex;align-items:baseline;justify-content:space-between;padding:0 22px 10px;"><span style="font:700 16px/1 var(--qf);color:var(--qink);letter-spacing:-.01em;">Up next</span><span style="font:600 11.5px/1 var(--qf);color:var(--qink3);">3 scheduled</span></div>
             <div style="margin:0 16px 22px;background:var(--qsurf);border:1px solid var(--qbd);border-radius:18px;padding:14px 16px;display:flex;align-items:center;gap:13px;">
-              <span style="width:44px;height:44px;border-radius:13px;background:var(--qink);color:var(--qcream);display:grid;place-items:center;flex-shrink:0;"><svg width="20" height="20" viewBox="0 0 18 18" fill="none" stroke="#FBF4EA" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="6" cy="6" r="3"/><circle cx="13" cy="7" r="2.4"/><path d="M1 16c0-3 2.4-5 5-5s5 2 5 5M11 16c0-2 1.6-4 4-4s2 1 2 2"/></svg></span>
-              <div style="flex:1;min-width:0;"><div style="font:700 13.5px/1.2 var(--qf);color:var(--qink);letter-spacing:-.008em;">May payroll</div><div style="font:500 11.5px/1.3 var(--qf);color:var(--qink2);margin-top:4px;display:flex;align-items:center;gap:5px;"><svg width="11" height="11" viewBox="0 0 16 16" fill="none" stroke="#8F7F6E" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="12" height="11" rx="1.5"/><path d="M2 6h12M5 1v3M11 1v3"/></svg>Fri 31 May · 14:00 · 8 people</div></div>
+              <span style="width:44px;height:44px;border-radius:13px;background:var(--qink);color:var(--qcream);display:grid;place-items:center;flex-shrink:0;"><svg width="20" height="20" viewBox="0 0 18 18" fill="none" stroke="#FCFAF6" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="6" cy="6" r="3"/><circle cx="13" cy="7" r="2.4"/><path d="M1 16c0-3 2.4-5 5-5s5 2 5 5M11 16c0-2 1.6-4 4-4s2 1 2 2"/></svg></span>
+              <div style="flex:1;min-width:0;"><div style="font:700 13.5px/1.2 var(--qf);color:var(--qink);letter-spacing:-.008em;">May payroll</div><div style="font:500 11.5px/1.3 var(--qf);color:var(--qink2);margin-top:4px;display:flex;align-items:center;gap:5px;"><svg width="11" height="11" viewBox="0 0 16 16" fill="none" stroke="#675E55" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="12" height="11" rx="1.5"/><path d="M2 6h12M5 1v3M11 1v3"/></svg>Fri 31 May · 14:00 · 8 people</div></div>
               <div style="text-align:right;"><div style="font:700 16px/1 var(--qf);color:var(--qink);letter-spacing:-.01em;font-variant-numeric:tabular-nums;">£32,140</div><div style="margin-top:5px;"><span class="pill ac">Scheduled</span></div></div>
             </div>
             <div style="display:flex;align-items:baseline;justify-content:space-between;padding:0 22px 10px;"><span style="font:700 16px/1 var(--qf);color:var(--qink);letter-spacing:-.01em;">Recent activity</span><span style="font:700 11.5px/1 var(--qf);color:var(--qac);">See all →</span></div>
             <div style="margin:0 16px;background:var(--qsurf);border:1px solid var(--qbd);border-radius:16px;overflow:hidden;">
-              <div style="display:flex;align-items:center;gap:12px;padding:12px 14px;"><span class="av" style="width:34px;height:34px;background:#D9E2D2;color:#3E5C3D;font-size:12px;">RS</span><div style="flex:1;min-width:0;"><div style="font:700 13px/1.2 var(--qf);color:var(--qink);letter-spacing:-.005em;">Reverb Studio</div><div style="font:500 11.5px/1.3 var(--qf);color:var(--qink3);margin-top:3px;">Invoice paid · Faster Payments</div></div><div style="text-align:right;"><div style="font:700 13.5px/1.2 var(--qm);color:var(--qok);letter-spacing:-.005em;">+£4,200.00</div><div style="font:500 10px/1.3 var(--qf);color:var(--qink3);margin-top:3px;letter-spacing:.04em;">09:14</div></div></div>
-              <div style="display:flex;align-items:center;gap:12px;padding:12px 14px;border-top:1px solid var(--qbd);"><span class="av" style="width:34px;height:34px;background:#EFE0CB;color:#5C4F42;font-size:12px;">HM</span><div style="flex:1;min-width:0;"><div style="font:700 13px/1.2 var(--qf);color:var(--qink);letter-spacing:-.005em;">HMRC</div><div style="font:500 11.5px/1.3 var(--qf);color:var(--qink3);margin-top:3px;">Corporation tax · debit</div></div><div style="text-align:right;"><div style="font:700 13.5px/1.2 var(--qm);color:var(--qink);letter-spacing:-.005em;">−£1,820.40</div><div style="font:500 10px/1.3 var(--qf);color:var(--qink3);margin-top:3px;letter-spacing:.04em;">Yest.</div></div></div>
-              <div style="display:flex;align-items:center;gap:12px;padding:12px 14px;border-top:1px solid var(--qbd);"><span class="av" style="width:34px;height:34px;background:#E3D5BD;color:#5C4F42;font-size:12px;">KM</span><div style="flex:1;min-width:0;"><div style="font:700 13px/1.2 var(--qf);color:var(--qink);letter-spacing:-.005em;">Klaus Müller</div><div style="font:500 11.5px/1.3 var(--qf);color:var(--qink3);margin-top:3px;">Supplier · batch · FP</div></div><div style="text-align:right;"><div style="font:700 13.5px/1.2 var(--qm);color:var(--qink);letter-spacing:-.005em;">−£2,100.00</div><div style="font:500 10px/1.3 var(--qf);color:var(--qink3);margin-top:3px;letter-spacing:.04em;">Yest.</div></div></div>
+              <div style="display:flex;align-items:center;gap:12px;padding:12px 14px;"><span class="av" style="width:34px;height:34px;font-size:12px;">RS</span><div style="flex:1;min-width:0;"><div style="font:700 13px/1.2 var(--qf);color:var(--qink);letter-spacing:-.005em;">Reverb Studio</div><div style="font:500 11.5px/1.3 var(--qf);color:var(--qink3);margin-top:3px;">Invoice paid · Faster Payments</div></div><div style="text-align:right;"><div style="font:700 13.5px/1.2 var(--qm);color:var(--qok);letter-spacing:-.005em;">+£4,200.00</div><div style="font:500 10px/1.3 var(--qf);color:var(--qink3);margin-top:3px;letter-spacing:.04em;">09:14</div></div></div>
+              <div style="display:flex;align-items:center;gap:12px;padding:12px 14px;border-top:1px solid var(--qbd);"><span class="av" style="width:34px;height:34px;font-size:12px;">HM</span><div style="flex:1;min-width:0;"><div style="font:700 13px/1.2 var(--qf);color:var(--qink);letter-spacing:-.005em;">HMRC</div><div style="font:500 11.5px/1.3 var(--qf);color:var(--qink3);margin-top:3px;">Corporation tax · debit</div></div><div style="text-align:right;"><div style="font:700 13.5px/1.2 var(--qm);color:var(--qink);letter-spacing:-.005em;">−£1,820.40</div><div style="font:500 10px/1.3 var(--qf);color:var(--qink3);margin-top:3px;letter-spacing:.04em;">Yest.</div></div></div>
+              <div style="display:flex;align-items:center;gap:12px;padding:12px 14px;border-top:1px solid var(--qbd);"><span class="av" style="width:34px;height:34px;font-size:12px;">KM</span><div style="flex:1;min-width:0;"><div style="font:700 13px/1.2 var(--qf);color:var(--qink);letter-spacing:-.005em;">Klaus Müller</div><div style="font:500 11.5px/1.3 var(--qf);color:var(--qink3);margin-top:3px;">Supplier · batch · FP</div></div><div style="text-align:right;"><div style="font:700 13.5px/1.2 var(--qm);color:var(--qink);letter-spacing:-.005em;">−£2,100.00</div><div style="font:500 10px/1.3 var(--qf);color:var(--qink3);margin-top:3px;letter-spacing:.04em;">Yest.</div></div></div>
             </div>
-            <div style="position:absolute;left:0;right:0;bottom:0;background:rgba(251,244,234,.92);backdrop-filter:blur(20px);border-top:1px solid var(--qbd);display:flex;align-items:center;justify-content:space-around;padding:10px 12px 32px;">
-              <span style="display:flex;flex-direction:column;align-items:center;gap:4px;"><svg width="20" height="20" viewBox="0 0 22 22" fill="none" stroke="#1A1410" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M2 10l9-7 9 7v10a1 1 0 01-1 1h-5v-7H9v7H3a1 1 0 01-1-1V10z"/></svg><span style="font:600 10.5px/1 var(--qf);color:var(--qink);">Home</span></span>
-              <span style="display:flex;flex-direction:column;align-items:center;gap:4px;"><svg width="20" height="20" viewBox="0 0 18 18" fill="none" stroke="#8F7F6E" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M16 2L8 10M16 2l-6 14-2-6-6-2 14-6z"/></svg><span style="font:600 10.5px/1 var(--qf);color:var(--qink3);">Pay</span></span>
-              <span style="display:flex;flex-direction:column;align-items:center;gap:4px;"><svg width="20" height="20" viewBox="0 0 18 18" fill="none" stroke="#8F7F6E" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="6" cy="6" r="3"/><circle cx="13" cy="7" r="2.4"/><path d="M1 16c0-3 2.4-5 5-5s5 2 5 5M11 16c0-2 1.6-4 4-4s2 1 2 2"/></svg><span style="font:600 10.5px/1 var(--qf);color:var(--qink3);">Payroll</span></span>
-              <span style="display:flex;flex-direction:column;align-items:center;gap:4px;"><svg width="20" height="20" viewBox="0 0 18 18" fill="none" stroke="#8F7F6E" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 1h7l4 4v12H4z"/><path d="M11 1v4h4M7 9h4M7 12h4"/></svg><span style="font:600 10.5px/1 var(--qf);color:var(--qink3);">Docs</span></span>
+            <div style="position:absolute;left:0;right:0;bottom:0;background:rgba(252,250,246,.94);backdrop-filter:blur(20px);border-top:1px solid var(--qbd);display:flex;align-items:center;justify-content:space-around;padding:10px 12px 32px;">
+              <span style="display:flex;flex-direction:column;align-items:center;gap:4px;"><svg width="20" height="20" viewBox="0 0 22 22" fill="none" stroke="#1C1814" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M2 10l9-7 9 7v10a1 1 0 01-1 1h-5v-7H9v7H3a1 1 0 01-1-1V10z"/></svg><span style="font:600 10.5px/1 var(--qf);color:var(--qink);">Home</span></span>
+              <span style="display:flex;flex-direction:column;align-items:center;gap:4px;"><svg width="20" height="20" viewBox="0 0 18 18" fill="none" stroke="#675E55" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M16 2L8 10M16 2l-6 14-2-6-6-2 14-6z"/></svg><span style="font:600 10.5px/1 var(--qf);color:var(--qink3);">Pay</span></span>
+              <span style="display:flex;flex-direction:column;align-items:center;gap:4px;"><svg width="20" height="20" viewBox="0 0 18 18" fill="none" stroke="#675E55" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="6" cy="6" r="3"/><circle cx="13" cy="7" r="2.4"/><path d="M1 16c0-3 2.4-5 5-5s5 2 5 5M11 16c0-2 1.6-4 4-4s2 1 2 2"/></svg><span style="font:600 10.5px/1 var(--qf);color:var(--qink3);">Payroll</span></span>
+              <span style="display:flex;flex-direction:column;align-items:center;gap:4px;"><svg width="20" height="20" viewBox="0 0 18 18" fill="none" stroke="#675E55" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 1h7l4 4v12H4z"/><path d="M11 1v4h4M7 9h4M7 12h4"/></svg><span style="font:600 10.5px/1 var(--qf);color:var(--qink3);">Docs</span></span>
             </div>
           </div>
           <div class="qp-home"><i></i></div>
@@ -907,7 +963,7 @@
 <section class="section demo-section" id="demo" aria-labelledby="demo-title">
   <div class="wrap">
     <div class="demo-head">
-      <h2 class="h2" id="demo-title">Not a mock-up.<br> The prototype already runs.</h2>
+      <h2 class="h2" id="demo-title">Not a mock-up.<br> The prototype already&nbsp;runs.</h2>
       <p class="lead">The controls we describe in our application already work in our demonstration prototype. Nothing leaves the account without the right people approving it, the payee’s name is checked before money moves, and every transaction lands categorised and ready for your accountant.</p>
     </div>
 
@@ -920,11 +976,11 @@
             <!-- travelling payment chip -->
             <g transform="translate(60 0)">
               <g class="chip">
-                <rect x="-70" y="24" width="140" height="52" rx="6" class="f-white s-bd" stroke-width="1"/>
+                <rect x="-70" y="24" width="140" height="52" rx="6" class="f-white s-bd2" stroke-width="1"/>
                 <text x="-58" y="45" font-size="11" class="f-ink w6">Northbridge Trading Ltd</text>
                 <text x="-58" y="62" font-size="10.5" class="f-3 num">£3,150.00 · Supplier</text>
                 <path d="M-6 76l6 7 6-7z" class="f-white"/>
-                <path d="M-6 76l6 7 6-7" fill="none" class="s-bd" stroke-width="1"/>
+                <path d="M-6 76l6 7 6-7" fill="none" class="s-bd2" stroke-width="1"/>
               </g>
             </g>
             <!-- track -->
@@ -986,7 +1042,7 @@
 
             <!-- checking -->
             <g class="p0">
-              <rect x="24" y="154" width="112" height="28" rx="14" fill="rgba(26,20,16,0.06)"/>
+              <rect x="24" y="154" width="112" height="28" rx="14" class="f-card"/>
               <circle cx="40" cy="168" r="2.6" class="f-3"/><circle cx="49" cy="168" r="2.6" class="f-4"/><circle cx="58" cy="168" r="2.6" class="f-4"/>
               <text x="70" y="172" font-size="11.5" class="f-2 w6">Checking</text>
             </g>
@@ -994,7 +1050,7 @@
             <g class="p2">
               <rect x="24" y="154" width="124" height="28" rx="14" class="f-warnbg"/>
               <path d="M39 162.5v6M39 172.5v.5" fill="none" class="s-ac" stroke-width="2" stroke-linecap="round"/>
-              <text x="50" y="172" font-size="11.5" class="f-ac w6">Name differs</text>
+              <text x="50" y="172" font-size="11.5" class="f-ink w6">Name differs</text>
               <text x="24" y="208" font-size="12" class="f-2">Different name on the account. Payment paused.</text>
             </g>
             <!-- name matches -->
@@ -1031,7 +1087,7 @@
               <text x="23" y="54" text-anchor="middle" font-size="10" class="f-ink w7">CSV</text>
             </g></g>
             <!-- statement sheet -->
-            <rect x="20" y="16" width="220" height="198" rx="6" class="f-white s-bd" stroke-width="1"/>
+            <rect x="20" y="16" width="220" height="198" rx="6" class="f-white s-bd2" stroke-width="1"/>
             <text x="36" y="40" font-size="12" class="f-ink w6">September statement</text>
             <line x1="36" y1="50" x2="224" y2="50" class="s-bd" stroke-width="1"/>
             <g class="row r1" font-size="11">
@@ -1052,7 +1108,7 @@
             </g>
             <g class="xbtn">
               <rect x="36" y="186" width="120" height="20" rx="4" class="f-ink"/>
-              <text x="96" y="200" text-anchor="middle" font-size="10" fill="#F5EDE2" class="w6">Tax‑ready export</text>
+              <text x="96" y="200" text-anchor="middle" font-size="10" class="f-paper w6">Tax‑ready export</text>
             </g>
             <g class="okcap">
               <path d="M282 182l4 4 7-8" fill="none" class="s-ok" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
@@ -1069,7 +1125,7 @@
 
     <div class="demo-foot">
       <p class="small">Illustrations based on screens from our demonstration prototype, with sample data. The final product may change before launch.</p>
-      <p class="demo-more"><strong>Also in the prototype:</strong> scheduled payments and batch supplier runs.</p>
+      <p class="demo-more"><strong>Also in the prototype:</strong> scheduled payments and batch supplier&nbsp;runs.</p>
     </div>
   </div>
 </section>
@@ -1078,7 +1134,7 @@
   <div class="wrap">
     <div class="safe-head">
       <h2 class="h2" id="safe-title">Your money, held separately.</h2>
-      <p class="lead">Q Payments will be an electronic money institution, not a bank. That changes how your money is protected, so here it is in plain terms.</p>
+      <p class="lead">Q&nbsp;Payments will be an electronic money institution, not a bank. That changes how your money is protected, so here it is in plain terms.</p>
 
       <div class="safe-art anim a4" aria-hidden="true">
         <svg viewBox="0 0 440 300" preserveAspectRatio="xMidYMid meet">
@@ -1096,7 +1152,7 @@
 
           <!-- left: company's own money -->
           <rect x="15" y="104" width="170" height="158" rx="6" fill="none" class="s-3" stroke-width="1.3"/>
-          <text x="31" y="129" font-size="12.5" class="f-2 w6">Q Payments’ own money</text>
+          <text x="31" y="129" font-size="12.5" class="f-2 w6">Q&nbsp;Payments’ own money</text>
           <text x="31" y="145" font-size="11.5" class="f-3">Runs the business</text>
           <ellipse cx="100" cy="226" rx="24" ry="6.5" fill="none" class="s-4" stroke-width="1.2"/>
           <ellipse cx="100" cy="218" rx="24" ry="6.5" class="f-canvas s-4" stroke-width="1.2"/>
@@ -1110,7 +1166,7 @@
           <!-- right: safeguarding account -->
           <g>
             <rect x="235" y="104" width="190" height="158" rx="6" class="f-white s-ink" stroke-width="1.4"/>
-            <rect x="236" y="105" width="188" height="156" rx="5" class="lvl" fill="rgba(184,74,31,0.14)"/>
+            <rect x="236" y="105" width="188" height="156" rx="5" class="lvl f-actint"/>
             <path d="M249 128l10-6 10 6M251 128v10M259 128v10M267 128v10M249 140h20" fill="none" class="s-ink" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/>
             <text x="279" y="129" font-size="12.5" class="f-ink w6">Safeguarding account</text>
             <text x="279" y="145" font-size="11.5" class="f-3">at our safeguarding bank</text>
@@ -1119,18 +1175,18 @@
 
           <!-- coins falling into the safeguarding account -->
           <g transform="translate(0 60)">
-            <circle class="coin c1" cx="300" cy="0" r="7" fill="#B84A1F"/>
-            <circle class="coin c2" cx="355" cy="0" r="7" fill="#B84A1F"/>
-            <circle class="coin c3" cx="328" cy="0" r="7" fill="#B84A1F"/>
-            <circle class="coin c4" cx="382" cy="0" r="7" fill="#B84A1F"/>
-            <circle class="coin c5" cx="274" cy="0" r="7" fill="#B84A1F"/>
+            <circle class="coin c1 f-ac" cx="300" cy="0" r="7"/>
+            <circle class="coin c2 f-ac" cx="355" cy="0" r="7"/>
+            <circle class="coin c3 f-ac" cx="328" cy="0" r="7"/>
+            <circle class="coin c4 f-ac" cx="382" cy="0" r="7"/>
+            <circle class="coin c5 f-ac" cx="274" cy="0" r="7"/>
           </g>
 
           <!-- badge -->
           <g transform="translate(330 226)"><g class="badge">
             <rect x="-62" y="-15" width="124" height="30" rx="15" class="f-ink"/>
             <path d="M-46 0l4 4 7-8" fill="none" class="s-white" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
-            <text x="-28" y="4.5" font-size="12" fill="#F5EDE2" class="w6">Kept separate</text>
+            <text x="-28" y="4.5" font-size="12" class="f-paper w6">Kept separate</text>
           </g></g>
         </svg>
       </div>
@@ -1140,18 +1196,18 @@
       <ul class="safe-points">
         <li class="safe-point">
           <h3 class="h3">Held separately at our safeguarding bank</h3>
-          <p class="body">Customer funds will sit in a dedicated safeguarding account at our safeguarding bank, kept apart from Q Payments’ own money, in accordance with the Electronic Money Regulations 2011. We cannot use your funds to run our business.</p>
+          <p class="body">Customer funds will sit in a dedicated safeguarding account at our safeguarding bank, kept apart from Q&nbsp;Payments’ own money, in accordance with the Electronic Money Regulations&nbsp;2011. We cannot use your funds to run our business.</p>
         </li>
         <li class="safe-point">
           <h3 class="h3">E&#8209;money, not a bank deposit</h3>
-          <p class="body">Your balance is electronic money, redeemable at face value at any time. It is not a bank deposit, and a Q Payments account is a payment account, not a bank account.</p>
+          <p class="body">Your balance is electronic money, redeemable at face value at any time. It is not a bank deposit, and a Q&nbsp;Payments account is a payment account, not a bank account.</p>
         </li>
         <li class="safe-point">
           <h3 class="h3">Not covered by the FSCS</h3>
-          <p class="body">E&#8209;money is not covered by the Financial Services Compensation Scheme (FSCS). Safeguarding is the protection that applies instead: if Q Payments were to fail, safeguarded funds are kept apart from the company’s other assets for return to customers.</p>
+          <p class="body">E&#8209;money is not covered by the Financial Services Compensation Scheme (FSCS). Safeguarding is the protection that applies instead: if Q&nbsp;Payments were to fail, safeguarded funds are kept apart from the company’s other assets for return to customers.</p>
         </li>
       </ul>
-      <p class="small safe-foot">Q Payments Ltd is applying for authorisation and is not yet accepting customers or funds. Read the full <a href="#disclosure">regulatory disclosure</a>.</p>
+      <p class="small safe-foot">Q&nbsp;Payments Ltd is applying for authorisation and is not yet accepting customers or funds. Read the full <a href="#disclosure">regulatory&nbsp;disclosure</a>.</p>
     </div>
   </div>
 </section>
@@ -1160,10 +1216,10 @@
   <div class="wrap">
     <div class="fee-left">
       <h2 class="fee-title" id="fee-title">One plan, one flat monthly&nbsp;fee.</h2>
-      <div class="fee-num">£75<span class="fee-per">a month</span></div>
+      <div class="fee-num"><span>£75</span><span class="fee-per">a&nbsp;month</span></div>
     </div>
     <div class="fee-right">
-      <p class="fee-note">£75 per month, payable in advance. Payment fees, if any, will be shown in the platform before you confirm a payment. Full pricing will be provided before onboarding. Three months’ fees are payable as a deposit within 30 days of account approval.</p>
+      <p class="fee-note">£75 per month, payable in advance. Payment fees, if any, will be shown in the platform before you confirm a payment. Full pricing will be provided before onboarding. Three&nbsp;months’ fees are payable as a deposit within 30&nbsp;days of account approval.</p>
     </div>
   </div>
 </section>
@@ -1171,7 +1227,7 @@
 <div class="privacy-banner" id="privacy-banner" role="dialog" aria-label="Privacy notice">
   <div class="privacy-banner-label">Privacy</div>
   <div class="privacy-banner-text">
-    QPayments doesn't use tracking, advertising or analytics cookies. We only collect emails through the waitlist, with your consent. See our <a href="/privacy.html">privacy notice</a>.
+    QPayments doesn’t use tracking, advertising or analytics cookies. We only collect emails through the waitlist, with your consent. See our <a href="/privacy.html">privacy&nbsp;notice</a>.
   </div>
   <div class="privacy-banner-actions">
     <button class="privacy-banner-btn" onclick="dismissPrivacyBanner()">Got it</button>
@@ -1182,12 +1238,12 @@
   <div class="wrap">
     <div class="footer-top">
       <div class="footer-brand">QPayments<span class="footer-dot" aria-hidden="true"></span></div>
-      <div class="footer-meta">© 2027 Q Payments Ltd. Registered in England and Wales.</div>
+      <div class="footer-meta">© 2027 Q&nbsp;Payments Ltd. Registered in England and&nbsp;Wales.</div>
     </div>
     <div class="legal-note" id="disclosure">
-      <p>Q Payments Ltd (company no. 16170724), 411 Oxford Street, London W1C&nbsp;2PE. Contact: <a href="mailto:farid@qpayments.co.uk">farid@qpayments.co.uk</a></p>
-      <p>Q Payments Ltd is applying to the Financial Conduct Authority for authorisation as an electronic money institution and is not yet authorised. Our services are not yet available and we are not accepting customers or funds.</p>
-      <p>When launched, Q Payments accounts will be e&#8209;money payment accounts, not bank accounts. Customer funds will be safeguarded in accordance with the Electronic Money Regulations 2011. E&#8209;money is not covered by the Financial Services Compensation Scheme (FSCS).</p>
+      <p>Q&nbsp;Payments Ltd (company no. 16170724), 411 Oxford Street, London W1C&nbsp;2PE. Contact: <a href="mailto:farid@qpayments.co.uk">farid@qpayments.co.uk</a></p>
+      <p>Q&nbsp;Payments Ltd is applying to the Financial Conduct Authority for authorisation as an electronic money institution and is not yet authorised. Our services are not yet available and we are not accepting customers or funds.</p>
+      <p>When launched, Q&nbsp;Payments accounts will be e&#8209;money payment accounts, not bank accounts. Customer funds will be safeguarded in accordance with the Electronic Money Regulations&nbsp;2011. E&#8209;money is not covered by the Financial Services Compensation Scheme (FSCS).</p>
       <p class="legal-small">Product images are illustrative and may change before launch. <a href="/privacy.html">Privacy notice</a></p>
     </div>
   </div>
