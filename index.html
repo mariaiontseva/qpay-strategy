@@ -986,6 +986,215 @@
       line-height: 1.6;
     }
 
+
+    /* ── demo section — what the prototype already shows ── */
+    .demo-section { border-top: 1px solid var(--border); padding-top: 96px; }
+
+    .demo-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 24px;
+    }
+
+    .demo-card {
+      min-width: 0;
+      padding: 36px 30px 32px;
+      background: var(--card);
+      border-top: 2px solid var(--accent);
+      display: flex;
+      flex-direction: column;
+    }
+
+    .demo-card .platform-num { margin-bottom: 14px; }
+    .demo-card .platform-title { margin-bottom: 12px; }
+    .demo-card .platform-desc { margin-bottom: 26px; }
+
+    .demo-ui {
+      margin-top: auto;
+      background: var(--canvas);
+      border: 1px solid var(--border);
+      padding: 6px 18px;
+      font-size: 12.5px;
+      color: var(--ink-2);
+    }
+
+    .ui-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      padding: 11px 0;
+      border-bottom: 1px solid var(--border);
+      min-width: 0;
+    }
+
+    .ui-row:last-child { border-bottom: none; }
+    .ui-k { color: var(--ink-3); min-width: 0; }
+    .ui-k strong { color: var(--ink); font-weight: 600; }
+    .ui-v {
+      font-weight: 600;
+      color: var(--ink);
+      font-variant-numeric: tabular-nums;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    .ui-pill {
+      font-family: var(--mono);
+      font-size: 9px;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      padding: 4px 8px;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    .ui-pill.ok   { background: #DBEDE2; color: #2E6446; }
+    .ui-pill.warn { background: #FAE4D2; color: var(--accent); }
+    .ui-pill.wait { background: rgba(26,20,16,0.06); color: var(--ink-3); }
+
+    .ui-steps {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px 14px;
+      padding: 12px 0;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .ui-step {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      font-family: var(--mono);
+      font-size: 9.5px;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--ink-3);
+    }
+
+    .ui-step i {
+      width: 7px; height: 7px; border-radius: 50%;
+      background: var(--ink-4);
+      display: inline-block;
+    }
+
+    .ui-step.done { color: var(--ink); }
+    .ui-step.done i { background: #3E7D5A; }
+    .ui-step.now i { background: var(--accent); box-shadow: 0 0 0 3px rgba(184,74,31,0.18); }
+
+    .ui-btns { display: flex; gap: 8px; flex-shrink: 0; }
+
+    .ui-btn {
+      font-family: var(--mono);
+      font-size: 9px;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      border: 1px solid var(--ink);
+      color: var(--ink);
+      padding: 5px 10px;
+      white-space: nowrap;
+    }
+
+    .ui-btn.fill { background: var(--ink); color: var(--canvas); }
+
+    .ui-tags { display: flex; flex-wrap: wrap; gap: 6px; padding: 12px 0; }
+
+    .ui-tag {
+      font-size: 11.5px;
+      color: var(--ink-2);
+      background: rgba(26,20,16,0.05);
+      padding: 4px 9px;
+    }
+
+    .demo-caption {
+      margin-top: 28px;
+      font-size: 12.5px;
+      line-height: 1.5;
+      color: var(--ink-3);
+      max-width: 72ch;
+    }
+
+    /* ── safeguarding band ───────────────────────────── */
+    .safe-section {
+      position: relative;
+      z-index: 1;
+      background: var(--card);
+      border-top: 1px solid var(--border);
+    }
+
+    .safe-inner {
+      max-width: 1400px;
+      margin: 0 auto;
+      padding: 88px 56px 96px;
+      display: grid;
+      grid-template-columns: minmax(0, 1.1fr) minmax(0, 1.6fr);
+      gap: 72px;
+      align-items: start;
+    }
+
+    .safe-head { min-width: 0; }
+    .safe-head .section-headline { margin-bottom: 20px; }
+    .safe-head .section-body { font-size: 16px; }
+
+    .safe-points {
+      display: grid;
+      grid-template-columns: 1fr;
+      min-width: 0;
+    }
+
+    .safe-point {
+      display: grid;
+      grid-template-columns: 56px minmax(0, 1fr);
+      gap: 20px;
+      padding: 28px 0;
+      border-top: 1px solid var(--border);
+    }
+
+    .safe-point:last-child { border-bottom: 1px solid var(--border); }
+
+    .safe-icon {
+      width: 44px; height: 44px;
+      border: 1px solid var(--ink);
+      display: grid;
+      place-items: center;
+      color: var(--ink);
+    }
+
+    .safe-icon svg { width: 20px; height: 20px; display: block; }
+
+    .safe-title {
+      font-family: var(--display);
+      font-weight: 700;
+      font-size: 19px;
+      letter-spacing: -0.018em;
+      color: var(--ink);
+      margin-bottom: 8px;
+      line-height: 1.2;
+    }
+
+    .safe-desc {
+      font-size: 14.5px;
+      color: var(--ink-2);
+      line-height: 1.62;
+    }
+
+    .safe-foot {
+      margin-top: 22px;
+      font-size: 12.5px;
+      line-height: 1.5;
+      color: var(--ink-3);
+    }
+
+    .safe-foot a {
+      color: var(--ink-2);
+      text-decoration: underline;
+      text-decoration-color: rgba(26,20,16,0.25);
+      text-underline-offset: 2px;
+    }
+
+    .safe-foot a:hover { color: var(--accent); }
+
     @media (max-width: 900px) {
       nav { padding: 18px 16px; }
       .nav-link { display: none; }
@@ -1017,6 +1226,13 @@
       .stat:last-child { border-bottom: none; }
       .stat + .stat { padding-left: 0; }
 
+      .demo-section { padding-top: 64px; }
+      .demo-grid { grid-template-columns: minmax(0, 1fr); gap: 12px; }
+      .demo-card { padding: 28px 22px 24px; }
+      .demo-ui { padding: 4px 14px; }
+      .safe-inner { grid-template-columns: minmax(0, 1fr); gap: 36px; padding: 56px 24px 64px; }
+      .safe-point { grid-template-columns: 44px minmax(0, 1fr); gap: 16px; padding: 22px 0; }
+
       .fee-inner { grid-template-columns: 1fr; gap: 36px; padding: 64px 24px; }
       .fee-left { padding-right: 0; }
       .fee-eyebrow { margin-bottom: 24px; }
@@ -1037,6 +1253,8 @@
 <nav id="nav">
   <a href="/" class="brand">QPayments<span class="brand-dot"></span></a>
   <div class="nav-right">
+    <a href="#demo" class="nav-link">Prototype</a>
+    <a href="#safeguarding" class="nav-link">Safeguarding</a>
     <a href="#waitlist" class="nav-pill">Join the waiting list</a>
   </div>
 </nav>
@@ -1206,6 +1424,97 @@
   </div>
 </section>
 
+<section class="section demo-section" id="demo">
+  <div class="section-inner">
+    <div class="section-header">
+      <div class="section-eyebrow">Working prototype</div>
+      <h2 class="section-headline">Not a mock-up. <span class="accent">Already running.</span></h2>
+      <p class="section-body">Our demonstration prototype already runs the controls we describe in our application: a payment cannot leave the account without the right people approving it, the payee’s name is checked before money moves, and every transaction is categorised and ready for your accountant.</p>
+    </div>
+
+    <div class="demo-grid">
+      <div class="demo-card">
+        <span class="platform-num">01 · Approvals</span>
+        <h3 class="platform-title">Prepare, approve, view</h3>
+        <p class="platform-desc">Three roles. A Payment Creator prepares a payment, a Payment Approver releases it, and View Only users see everything but can move nothing. Administrators set who does what.</p>
+        <div class="demo-ui" aria-hidden="true">
+          <div class="ui-steps">
+            <span class="ui-step done"><i></i>Prepared</span>
+            <span class="ui-step now"><i></i>Approval</span>
+            <span class="ui-step"><i></i>Sent</span>
+          </div>
+          <div class="ui-row"><span class="ui-k"><strong>Northbridge Trading Ltd</strong><br>Supplier payment · NT-0951</span><span class="ui-v">£3,150.00</span></div>
+          <div class="ui-row"><span class="ui-k">Prepared by A. Kaur · awaiting approver</span><span class="ui-pill warn">Pending</span></div>
+        </div>
+      </div>
+
+      <div class="demo-card">
+        <span class="platform-num">02 · Name check</span>
+        <h3 class="platform-title">Payee name checked before payment</h3>
+        <p class="platform-desc">Before any payment is confirmed, the account name you entered is checked against the name held for that sort code and account number. A mismatch is flagged before you pay, not after.</p>
+        <div class="demo-ui" aria-hidden="true">
+          <div class="ui-row"><span class="ui-k">Sort code · account</span><span class="ui-v">20&#8209;45&#8209;61 · 1234 5678</span></div>
+          <div class="ui-row"><span class="ui-k">Northbridge Trading Ltd</span><span class="ui-pill ok">Name matches</span></div>
+          <div class="ui-row"><span class="ui-k">Northbridge Ltd</span><span class="ui-pill warn">Name differs</span></div>
+          <div class="ui-row"><span class="ui-k">Account not checked</span><span class="ui-pill wait">Unable to verify</span></div>
+        </div>
+      </div>
+
+      <div class="demo-card">
+        <span class="platform-num">03 · Records</span>
+        <h3 class="platform-title">Statements and tax-ready exports</h3>
+        <p class="platform-desc">Monthly statements with opening and closing balances, every transaction categorised, and one-click CSV or PDF exports your accountant or bookkeeping software can read.</p>
+        <div class="demo-ui" aria-hidden="true">
+          <div class="ui-row"><span class="ui-k"><strong>Statement · September</strong></span><span class="ui-btns"><span class="ui-btn fill">CSV</span><span class="ui-btn">PDF</span></span></div>
+          <div class="ui-row"><span class="ui-k">Money in</span><span class="ui-v">£42,380.00</span></div>
+          <div class="ui-row"><span class="ui-k">Money out</span><span class="ui-v">£31,117.90</span></div>
+          <div class="ui-tags"><span class="ui-tag">Sales income</span><span class="ui-tag">Payroll</span><span class="ui-tag">Tax</span><span class="ui-tag">Rent and premises</span></div>
+        </div>
+      </div>
+    </div>
+
+    <p class="demo-caption">Illustrative screens with sample data, taken from our demonstration prototype. Scheduled payments and batch supplier runs are also working in the prototype. The final product may change before launch.</p>
+  </div>
+</section>
+
+<section class="safe-section" id="safeguarding">
+  <div class="safe-inner">
+    <div class="safe-head">
+      <div class="section-eyebrow">Safeguarding</div>
+      <h2 class="section-headline">Your money, <span class="accent">held separately.</span></h2>
+      <p class="section-body">Q Payments will be an electronic money institution, not a bank. That changes how your money is protected, so here it is in plain terms.</p>
+    </div>
+
+    <div class="safe-points">
+      <div class="safe-point">
+        <div class="safe-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10.5 12 5l9 5.5"/><path d="M5 10.5V19M19 10.5V19"/><path d="M9 10.5V19M15 10.5V19"/><path d="M3 19h18"/></svg></div>
+        <div>
+          <h3 class="safe-title">Held separately at our safeguarding bank</h3>
+          <p class="safe-desc">Customer funds will be held in a dedicated safeguarding account at our safeguarding bank, kept separate from Q Payments’ own money, in accordance with the Electronic Money Regulations 2011. We cannot use your funds to run our business.</p>
+        </div>
+      </div>
+
+      <div class="safe-point">
+        <div class="safe-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="6" width="18" height="12" rx="1"/><circle cx="12" cy="12" r="2.6"/><path d="M6.5 9.5h.01M17.5 14.5h.01"/></svg></div>
+        <div>
+          <h3 class="safe-title">E&#8209;money, not a bank deposit</h3>
+          <p class="safe-desc">Your Q Payments balance is electronic money, redeemable at face value at any time. It is not a bank deposit, and a Q Payments account is a payment account, not a bank account.</p>
+        </div>
+      </div>
+
+      <div class="safe-point">
+        <div class="safe-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3.5 5 6.5v5c0 4.4 3 8.1 7 9 4-.9 7-4.6 7-9v-5l-7-3Z"/><path d="M9 12h6"/></svg></div>
+        <div>
+          <h3 class="safe-title">Not covered by the FSCS</h3>
+          <p class="safe-desc">E&#8209;money is not covered by the Financial Services Compensation Scheme (FSCS). Safeguarding is the protection that applies to e&#8209;money instead: if Q Payments were to fail, safeguarded funds are kept apart from the company’s other assets for return to customers.</p>
+        </div>
+      </div>
+
+      <p class="safe-foot">Q Payments Ltd is applying for authorisation and is not yet accepting customers or funds. Read the full <a href="#disclosure">regulatory disclosure</a>.</p>
+    </div>
+  </div>
+</section>
+
 <section class="fee-section">
   <div class="fee-glow"></div>
   <div class="fee-mark">
@@ -1238,7 +1547,7 @@
     <div class="footer-brand">QPayments<span class="footer-dot"></span></div>
     <div class="footer-meta">© 2027 Q Payments Ltd. Registered in England and Wales.</div>
   </div>
-  <div class="legal-note">
+  <div class="legal-note" id="disclosure">
     <p>Q Payments Ltd (company no. 16170724), 411 Oxford Street, London W1C&nbsp;2PE. Contact: <a href="mailto:farid@qpayments.co.uk">farid@qpayments.co.uk</a></p>
     <p>Q Payments Ltd is applying to the Financial Conduct Authority for authorisation as an electronic money institution and is not yet authorised. Our services are not yet available and we are not accepting customers or funds.</p>
     <p>When launched, Q Payments accounts will be e&#8209;money payment accounts, not bank accounts. Customer funds will be safeguarded in accordance with the Electronic Money Regulations 2011. E&#8209;money is not covered by the Financial Services Compensation Scheme (FSCS).</p>
