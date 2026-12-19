@@ -1287,12 +1287,22 @@
   // banner is informational and acknowledges our data-collection posture.
   const PRIVACY_KEY = 'qp-privacy-acknowledged-v1';
   const privacyBanner = document.getElementById('privacy-banner');
-  if (privacyBanner && !localStorage.getItem(PRIVACY_KEY)) {
-    setTimeout(() => privacyBanner.classList.add('show'), 1200);
+  // While the banner is visible, pad the page bottom so the footer
+  // disclosure can always be scrolled fully into view above it.
+  function padForPrivacyBanner() {
+    if (!privacyBanner || !privacyBanner.classList.contains('show')) return;
+    document.body.style.paddingBottom = (privacyBanner.offsetHeight + 40) + 'px';
+  }
+  let privacyAcknowledged = false;
+  try { privacyAcknowledged = !!localStorage.getItem(PRIVACY_KEY); } catch (e) {}
+  if (privacyBanner && !privacyAcknowledged) {
+    setTimeout(() => { privacyBanner.classList.add('show'); padForPrivacyBanner(); }, 1200);
+    window.addEventListener('resize', padForPrivacyBanner);
   }
   function dismissPrivacyBanner() {
     try { localStorage.setItem(PRIVACY_KEY, '1'); } catch (e) {}
     privacyBanner.classList.remove('show');
+    document.body.style.paddingBottom = '';
     setTimeout(() => privacyBanner.style.display = 'none', 600);
   }
 </script>
