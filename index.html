@@ -823,15 +823,28 @@
     .legal-note {
       max-width: 1400px;
       margin: 0 auto;
-      padding: 8px 56px 28px;
-      font-size: 11.5px;
+      padding: 8px 56px 32px;
+      font-size: 14.5px;
       line-height: 1.6;
-      color: var(--ink-3);
-      max-width: 1400px;
+      color: var(--ink-2);
     }
 
     .legal-note p {
       max-width: 92ch;
+      margin: 0 0 10px;
+    }
+
+    .legal-note a {
+      color: inherit;
+      text-decoration: underline;
+      text-decoration-color: rgba(26,20,16,0.3);
+      text-underline-offset: 3px;
+    }
+
+    .legal-note .legal-small {
+      font-size: 12px;
+      color: var(--ink-3);
+      margin-top: 14px;
     }
 
     /* ── content sections ────────────────────────────── */
@@ -1200,8 +1213,10 @@
     <div class="footer-meta">© 2027 Q Payments Ltd (Company No. 16170724), registered in England and Wales.<br>Registered office: 411 Oxford Street, Office 101, London, W1C&nbsp;2PE.</div>
   </div>
   <div class="legal-note">
-    <p>Q Payments Ltd is currently applying to the Financial Conduct Authority for authorisation as an Electronic Money Institution. The Firm is not yet authorised. The services described on this page will be made available subject to authorisation. Q Payments Ltd does not currently provide regulated services and is not a bank. Once authorised, customer funds will be safeguarded in accordance with the Electronic Money Regulations 2011. E-money is not protected by the Financial Services Compensation Scheme (FSCS). Product images are illustrative and may change before launch.</p>
-    <p style="margin-top:8px;"><a href="/privacy.html" style="color: inherit; text-decoration: underline; text-decoration-color: rgba(26,20,16,0.25); text-underline-offset: 3px;">Privacy notice</a></p>
+    <p>Q Payments Ltd (company no. 16170724), 411 Oxford Street, London W1C&nbsp;2PE. Contact: <a href="mailto:farid@qpayments.co.uk">farid@qpayments.co.uk</a></p>
+    <p>Q Payments Ltd is applying to the Financial Conduct Authority for authorisation as an electronic money institution and is not yet authorised. Our services are not yet available and we are not accepting customers or funds.</p>
+    <p>When launched, Q Payments accounts will be e-money payment accounts, not bank accounts. Customer funds will be safeguarded in accordance with the Electronic Money Regulations 2011. E-money is not covered by the Financial Services Compensation Scheme (FSCS).</p>
+    <p class="legal-small">Product images are illustrative and may change before launch. <a href="/privacy.html">Privacy notice</a></p>
   </div>
 </footer>
 
