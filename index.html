@@ -177,6 +177,18 @@
       height: 100%;
     }
 
+    .mock-caption {
+      position: absolute;
+      left: 0; right: 0;
+      bottom: -30px;
+      text-align: center;
+      font-family: var(--display);
+      font-size: 12px;
+      line-height: 1.4;
+      letter-spacing: 0.01em;
+      color: var(--ink-3);
+    }
+
     /* ── vector phone mockups (built native size, scaled = crisp) ── */
     .phones-group {
       --qp-scale: 0.62;
@@ -971,7 +983,7 @@
       .hero { grid-template-columns: 1fr; padding: 100px 24px 60px; gap: 48px; min-height: auto; }
       .hero-headline { font-size: clamp(26px, 7.6vw, 46px); }
       .hero-headline .line-1, .hero-headline .line-2 { white-space: normal; }
-      .hero-right { height: 400px; }
+      .hero-right { height: 400px; margin-bottom: 24px; }
       .phones-group { --qp-scale: 0.42; }
       .phone-mock { filter: drop-shadow(0 24px 40px rgba(26,20,16,0.26)); }
       .phone-mock.p1 { left: 50%; right: auto; bottom: 24px; transform: translateX(calc(-100% + 12px)) rotate(-5deg); }
@@ -1100,7 +1112,7 @@
         </div>
         <div class="qp-home"><i></i></div>
       </div></div>
-      <div class="phone-mock p3" aria-label="QPayments home screen — business account balance and recent activity"><div class="qp">
+      <div class="phone-mock p3" aria-label="QPayments home screen — payment account balance and recent activity"><div class="qp">
         <div class="qp-island"></div>
         <div class="qp-status"><span class="t">9:41</span><span class="ic">
           <svg width="19" height="12" viewBox="0 0 19 12"><rect x="0" y="7.5" width="3.2" height="4.5" rx=".7"/><rect x="4.8" y="5" width="3.2" height="7" rx=".7"/><rect x="9.6" y="2.5" width="3.2" height="9.5" rx=".7"/><rect x="14.4" y="0" width="3.2" height="12" rx=".7"/></svg>
@@ -1116,7 +1128,7 @@
           <div style="margin:0 16px 18px;border-radius:26px;background:linear-gradient(155deg,#2A201A 0%,#1A1410 50%,#100B07 100%);color:var(--qcream);padding:24px 24px 20px;position:relative;overflow:hidden;box-shadow:0 20px 36px -18px rgba(26,20,16,.45),0 1px 0 rgba(251,244,234,.04) inset;">
             <div style="position:absolute;right:-60px;top:-60px;width:280px;height:280px;border-radius:50%;background:radial-gradient(circle,rgba(230,107,61,.32) 0%,transparent 65%);"></div>
             <div style="position:absolute;right:-30px;top:-22px;opacity:.06;"><svg width="200" height="200" viewBox="0 0 32 32" fill="none"><circle cx="16" cy="16" r="11" stroke="#FBF4EA" stroke-width="2.2"/><path d="M22 22l5 5" stroke="#FBF4EA" stroke-width="2.6" stroke-linecap="round"/></svg></div>
-            <div style="display:flex;align-items:center;gap:8px;position:relative;"><span style="display:inline-flex;align-items:center;gap:6px;font:600 10.5px/1 var(--qf);color:rgba(251,244,234,.7);letter-spacing:.18em;text-transform:uppercase;"><span style="width:6px;height:6px;border-radius:999px;background:var(--qac);box-shadow:0 0 8px rgba(230,107,61,.6);"></span>Business account</span><span style="flex:1;"></span><span style="font:600 10.5px/1 var(--qm);color:var(--qcream);opacity:.5;letter-spacing:.08em;">•••• 4421</span></div>
+            <div style="display:flex;align-items:center;gap:8px;position:relative;"><span style="display:inline-flex;align-items:center;gap:6px;font:600 10.5px/1 var(--qf);color:rgba(251,244,234,.7);letter-spacing:.18em;text-transform:uppercase;"><span style="width:6px;height:6px;border-radius:999px;background:var(--qac);box-shadow:0 0 8px rgba(230,107,61,.6);"></span>Payment account</span><span style="flex:1;"></span><span style="font:600 10.5px/1 var(--qm);color:var(--qcream);opacity:.5;letter-spacing:.08em;">•••• 4421</span></div>
             <div style="margin-top:18px;display:flex;align-items:baseline;position:relative;"><span style="font:600 22px/1 var(--qf);color:rgba(251,244,234,.7);margin-right:2px;">£</span><span style="font:800 42px/1 var(--qf);letter-spacing:-.04em;color:var(--qcream);font-variant-numeric:tabular-nums;">74,820</span><span style="font:700 22px/1 var(--qf);color:rgba(251,244,234,.5);margin-left:1px;">.16</span></div>
             <div style="margin-top:16px;position:relative;"><svg width="310" height="44" style="display:block;"><path d="M0.0,42.0 L15.5,39.8 L31.0,40.9 L46.5,37.6 L62.0,38.7 L77.5,35.3 L93.0,33.1 L108.5,34.2 L124.0,30.9 L139.5,32.0 L155.0,26.4 L170.5,23.1 L186.0,25.3 L201.5,19.8 L217.0,15.3 L232.5,16.4 L248.0,12.0 L263.5,8.7 L279.0,5.3 L294.5,7.6 L310.0,2.0 L310,44 L0,44 Z" fill="rgba(230,107,61,.22)"/><path d="M0.0,42.0 L15.5,39.8 L31.0,40.9 L46.5,37.6 L62.0,38.7 L77.5,35.3 L93.0,33.1 L108.5,34.2 L124.0,30.9 L139.5,32.0 L155.0,26.4 L170.5,23.1 L186.0,25.3 L201.5,19.8 L217.0,15.3 L232.5,16.4 L248.0,12.0 L263.5,8.7 L279.0,5.3 L294.5,7.6 L310.0,2.0" stroke="#E66B3D" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/><circle cx="310" cy="2" r="3" fill="#E66B3D"/></svg></div>
             <div style="display:flex;align-items:center;justify-content:space-between;margin-top:12px;position:relative;"><span style="display:inline-flex;align-items:center;gap:6px;"><span style="display:inline-flex;align-items:center;gap:4px;padding:5px 8px;border-radius:999px;background:rgba(160,215,182,.18);color:#B6E0C5;font:700 11px/1 var(--qf);"><svg width="10" height="10" viewBox="0 0 12 12" fill="none" stroke="#B6E0C5" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9l6-6M3 3h6v6"/></svg>12.4%</span><span style="font:600 11.5px/1 var(--qf);color:rgba(251,244,234,.55);">vs. last 30 days</span></span><span style="font:500 11px/1 var(--qf);color:rgba(251,244,234,.5);">Inflow £24,310</span></div>
@@ -1149,6 +1161,7 @@
         <div class="qp-home"><i></i></div>
       </div></div>
     </div>
+    <p class="mock-caption">Illustrative screens with sample data.</p>
   </div>
 </section>
 
