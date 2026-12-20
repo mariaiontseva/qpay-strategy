@@ -1,7 +1,7 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
-  <rect width="64" height="64" fill="#1A1410"/>
-  <text x="50%" y="50%" dy="0.36em" text-anchor="middle"
-        font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif"
-        font-size="44" font-weight="800" letter-spacing="-2"
-        fill="#F5EDE2">Q</text>
+  <rect width="64" height="64" rx="14" fill="#F6F1E9"/>
+  <g transform="translate(12 12) scale(0.06667)">
+    <path fill="#1C1712" d="M600 300A300 300 0 1 0 300 600V480A180 180 0 1 1 480 300Z"/>
+    <path fill="#B84A1F" d="M480 300H600V600H300V480A180 180 0 0 0 480 300Z"/>
+  </g>
 </svg>

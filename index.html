@@ -11,7 +11,7 @@
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght,SOFT,WONK@9..144,300..700,0..100,0..1&family=Hanken+Grotesk:wght@400..700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght,SOFT,WONK@9..144,300..700,0..100,0..1&family=Hanken+Grotesk:wght@400..700&family=Host+Grotesk:wght@600&display=swap" rel="stylesheet">
 
   <style>
     /* ── tokens ──────────────────────────────────────────────
@@ -243,24 +243,18 @@
       border-bottom-color: var(--rule);
     }
 
+    /* Wordmark: the Corner mark + "QPayments" in Host Grotesk SemiBold */
     .brand {
-      font-family: var(--sans);
-      font-weight: 700;
+      font-family: 'Host Grotesk', var(--sans);
+      font-weight: 600;
       font-size: 19px;
-      letter-spacing: -0.025em;
+      letter-spacing: -0.02em;
       color: var(--ink);
       text-decoration: none;
       display: inline-flex;
       align-items: center;
     }
-    .brand-dot {
-      width: 6px; height: 6px;
-      border-radius: 50%;
-      background: var(--accent);
-      margin-left: 2px;
-      margin-top: 7px;
-      flex-shrink: 0;
-    }
+    .brand .brand-mark { width: 1.3em; height: 1.3em; margin-right: 0.42em; flex-shrink: 0; }
 
     .nav-right { display: flex; align-items: center; gap: var(--s4); }
     .nav-link {
@@ -792,7 +786,7 @@
 
 <nav id="nav" aria-label="Main">
   <div class="wrap">
-    <a href="/" class="brand" aria-label="QPayments home">QPayments<span class="brand-dot" aria-hidden="true"></span></a>
+    <a href="/" class="brand" aria-label="QPayments home"><svg class="brand-mark" viewBox="0 0 600 600" aria-hidden="true"><path fill="#1c1712" d="M600 300A300 300 0 1 0 300 600V480A180 180 0 1 1 480 300Z"/><path fill="#b84a1f" d="M480 300H600V600H300V480A180 180 0 0 0 480 300Z"/></svg>QPayments</a>
     <div class="nav-right">
       <a href="#demo" class="nav-link">Prototype</a>
       <a href="#safeguarding" class="nav-link">Safeguarding</a>

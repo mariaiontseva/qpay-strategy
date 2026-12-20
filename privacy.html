@@ -11,7 +11,7 @@
 
   <link rel="preconnect" href="https://api.fontshare.com" crossorigin>
   <link href="https://api.fontshare.com/v2/css?f[]=switzer@400,500,600,700,800&display=swap" rel="stylesheet">
-  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Host+Grotesk:wght@600&display=swap" rel="stylesheet">
 
   <style>
     :root {
@@ -61,23 +61,17 @@
     }
 
     .brand {
-      font-family: var(--display);
-      font-weight: 700;
+      font-family: 'Host Grotesk', var(--display);
+      font-weight: 600;
       font-size: 17px;
-      letter-spacing: -0.022em;
+      letter-spacing: -0.02em;
       color: var(--ink);
       text-decoration: none;
       display: flex;
       align-items: center;
     }
 
-    .brand-dot {
-      width: 6px; height: 6px;
-      border-radius: 50%;
-      background: var(--accent);
-      margin-left: 2px;
-      margin-bottom: 2px;
-    }
+    .brand .brand-mark { width: 1.3em; height: 1.3em; margin-right: 0.42em; flex-shrink: 0; }
 
     .nav-back {
       font-family: var(--mono);
@@ -263,7 +257,7 @@
 <body>
 
 <nav>
-  <a href="/" class="brand">QPayments<span class="brand-dot"></span></a>
+  <a href="/" class="brand" aria-label="QPayments home"><svg class="brand-mark" viewBox="0 0 600 600" aria-hidden="true"><path fill="#1c1712" d="M600 300A300 300 0 1 0 300 600V480A180 180 0 1 1 480 300Z"/><path fill="#b84a1f" d="M480 300H600V600H300V480A180 180 0 0 0 480 300Z"/></svg>QPayments</a>
   <a href="/" class="nav-back">← Back</a>
 </nav>
 
